@@ -6,7 +6,7 @@
 
 - `npm run build` أو `node scripts/build.mjs` يولّد الصفحات داخل `dist/`، ولا يحتاج إلى تنزيل حزم.
 - لتشغيل معاينة محلية بعد البناء: `python3 -m http.server 3000 --directory dist`.
-- إن توفر النطاق النهائي، يمكن البناء مع `SITE_URL=https://example.org npm run build` (استبدل القيمة بنطاق الموقع الفعلي) لإضافة الروابط canonical و`og:url` وإنشاء `sitemap.xml`. لا يُنشئ البناء نطاقًا افتراضيًا أو وهميًا.
+- يستخدم البناء افتراضيًا `https://amaken-session.pages.dev` لإنشاء روابط canonical و`og:url` و`sitemap.xml`. عند ربط نطاق مخصص، استبدل القيمة عبر `SITE_URL=https://example.org npm run build`.
 
 ## المحتوى
 

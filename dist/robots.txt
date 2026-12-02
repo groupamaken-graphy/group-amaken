@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://amaken-session.pages.dev/sitemap.xml

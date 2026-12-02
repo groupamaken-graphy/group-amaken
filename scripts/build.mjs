@@ -126,7 +126,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 const rawListings = JSON.parse(await readFile(path.join(root, "content/listings.json"), "utf8"));
 const listings = safeListings(rawListings);
-const siteUrl = validateSiteUrl(process.env.SITE_URL);
+const siteUrl = validateSiteUrl(process.env.SITE_URL || "https://amaken-session.pages.dev");
 await cp(path.join(root, "public"), output, { recursive: true });
 await rm(path.join(output, "images/hero-amaken.jpg"), { force: true });
 await mkdir(path.join(output, "data"), { recursive: true });
