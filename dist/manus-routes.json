@@ -1,0 +1,11 @@
+{
+  "routes": [
+    { "path": "/", "title": "الرئيسية — أماكن" },
+    { "path": "/explore/", "title": "استكشف الدليل — أماكن" },
+    { "path": "/places/", "title": "أماكن التصوير — أماكن" },
+    { "path": "/photographers/", "title": "المصورون — أماكن" },
+    { "path": "/services/", "title": "خدمات التصوير — أماكن" },
+    { "path": "/publishing-policy/", "title": "سياسة النشر — أماكن" },
+    { "path": "/listing/:slug", "title": "تفاصيل الإدراج — أماكن" }
+  ]
+}

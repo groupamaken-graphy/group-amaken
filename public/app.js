@@ -1,0 +1,98 @@
+(() => {
+  const dataElement = document.getElementById("listings-data");
+  let listings = [];
+  try { listings = JSON.parse(dataElement?.textContent || "[]"); } catch { listings = []; }
+
+  const page = document.querySelector("main[data-page]");
+  const collection = page && ["home", "explore", "places", "photographers", "services"].includes(page.dataset.page);
+  if (collection) {
+    const grid = document.getElementById("listing-grid");
+    const empty = document.getElementById("empty-state");
+    const count = document.getElementById("result-count");
+    const queryInput = document.getElementById("filter-query");
+    const areaSelect = document.getElementById("filter-area");
+    const kindSelect = document.getElementById("filter-kind");
+    const minPriceInput = document.getElementById("filter-price-min");
+    const maxPriceInput = document.getElementById("filter-price-max");
+    const offersInput = document.getElementById("filter-offers");
+    const fixedKind = page.dataset.kind || "";
+    const kindNames = { place: "مكان تصوير", photographer: "مصور", service: "خدمة تصوير" };
+    const esc = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[character]);
+    const parsePrice = (value) => {
+      const digits = String(value).replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/[٬,]/g, "").replace("٫", ".");
+      return digits.trim() ? Number(digits) : null;
+    };
+
+    [...new Set(listings.map((item) => item.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar")).forEach((district) => {
+      const option = document.createElement("option"); option.value = district; option.textContent = district; areaSelect?.append(option);
+    });
+
+    function card(item) {
+      const location = [item.district, item.city].filter(Boolean).map(esc).join("، ");
+      const image = Array.isArray(item.images) && item.images.find((entry) => entry?.permissionGranted === true && entry.src && (/^\/(?!\/)/.test(entry.src) || /^https?:\/\//i.test(entry.src)));
+      const imageHtml = image ? `<img src="${esc(image.src)}" alt="${esc(image.alt || item.title)}" loading="lazy">` : `<span class="card-art" aria-hidden="true"><span>أ.</span></span>`;
+      const from = Number.isFinite(item.priceFrom) && item.priceFrom >= 0 ? new Intl.NumberFormat("ar").format(item.priceFrom) : "";
+      const to = Number.isFinite(item.priceTo) && item.priceTo >= item.priceFrom ? new Intl.NumberFormat("ar").format(item.priceTo) : "";
+      const price = from ? `<span class="card-price">${to && to !== from ? `من ${from} إلى ${to}` : `يبدأ من ${from}`}${item.currency ? ` ${esc(item.currency)}` : ""}</span>` : "";
+      const offer = item.offer && item.offerText ? `<span class="card-offer">${esc(item.offerText)}</span>` : "";
+      const kind = esc(item.kindLabel || kindNames[item.kind] || "إدراج موثّق");
+      const href = `/listing/${encodeURIComponent(item.slug)}/`;
+      return `<article class="listing-card"><a class="card-media" href="${href}" aria-label="عرض تفاصيل ${esc(item.title)}">${imageHtml}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${href}">${esc(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${esc(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}</div><a class="card-more" href="${href}">التفاصيل <span aria-hidden="true">↗</span></a></div></article>`;
+    }
+
+    function update() {
+      const query = (queryInput?.value || "").trim().toLocaleLowerCase("ar");
+      const area = areaSelect?.value || "";
+      const kind = fixedKind || kindSelect?.value || "";
+      const minPrice = parsePrice(minPriceInput?.value || "");
+      const maxPrice = parsePrice(maxPriceInput?.value || "");
+      const onlyOffers = Boolean(offersInput?.checked);
+      const filtered = listings.filter((item) => {
+        if (kind && item.kind !== kind) return false;
+        if (area && item.district !== area) return false;
+        if (query && ![item.title, item.district, item.city, item.description, item.kindLabel].filter(Boolean).join(" ").toLocaleLowerCase("ar").includes(query)) return false;
+        if (minPrice !== null || maxPrice !== null) {
+          if (!Number.isFinite(item.priceFrom)) return false;
+          const itemMin = item.priceFrom;
+          const itemMax = Number.isFinite(item.priceTo) ? item.priceTo : item.priceFrom;
+          if (maxPrice !== null && itemMin > maxPrice) return false;
+          if (minPrice !== null && itemMax < minPrice) return false;
+        }
+        if (onlyOffers && !(item.offer && item.offerText)) return false;
+        return true;
+      });
+      if (grid) grid.innerHTML = filtered.map(card).join("");
+      if (count) count.textContent = `${new Intl.NumberFormat("ar").format(filtered.length)} ${filtered.length === 1 ? "إدراج" : "إدراجات"}`;
+      if (empty) {
+        empty.hidden = filtered.length !== 0;
+        const title = document.getElementById("empty-title");
+        const copy = document.getElementById("empty-copy");
+        const noData = listings.length === 0;
+        if (title) title.textContent = noData ? "لا توجد إدراجات منشورة بعد" : "لا توجد نتائج مطابقة";
+        if (copy) copy.textContent = noData ? "نضيف الأماكن والخدمات بعد مراجعة التفاصيل والتأكد من الإذن باستخدام المعلومات والصور." : "جرّب تغيير كلمة البحث أو مسح بعض المرشحات للعثور على ما تبحث عنه.";
+      }
+    }
+
+    [queryInput, areaSelect, kindSelect, minPriceInput, maxPriceInput, offersInput].filter(Boolean).forEach((control) => control.addEventListener("input", update));
+    [areaSelect, kindSelect, offersInput].filter(Boolean).forEach((control) => control.addEventListener("change", update));
+    document.querySelectorAll(".reset-filters").forEach((button) => button.addEventListener("click", () => {
+      if (queryInput) queryInput.value = "";
+      if (areaSelect) areaSelect.value = "";
+      if (kindSelect) kindSelect.value = "";
+      if (minPriceInput) minPriceInput.value = "";
+      if (maxPriceInput) maxPriceInput.value = "";
+      if (offersInput) offersInput.checked = false;
+      update();
+    }));
+    update();
+  }
+
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("primary-nav");
+  toggle?.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    toggle.setAttribute("aria-label", expanded ? "فتح القائمة" : "إغلاق القائمة");
+    nav?.classList.toggle("is-open", !expanded);
+  });
+})();

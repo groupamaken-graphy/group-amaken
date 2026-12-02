@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315B47">
+  <title>أماكن التصوير | أماكن: دليل التصوير والخدمات</title>
+  <meta name="description" content="تصفّح أماكن التصوير والاستوديوهات والمساحات مع تفاصيل ومصادر موثوقة.">
+  <meta name="keywords" content="أماكن تصوير، مصورون، خدمات تصوير، استوديوهات تصوير، دليل تصوير">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="أماكن">
+  <meta property="og:title" content="أماكن التصوير | أماكن: دليل التصوير والخدمات">
+  <meta property="og:description" content="تصفّح أماكن التصوير والاستوديوهات والمساحات مع تفاصيل ومصادر موثوقة.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="أماكن التصوير | أماكن: دليل التصوير والخدمات">
+  <meta name="twitter:description" content="تصفّح أماكن التصوير والاستوديوهات والمساحات مع تفاصيل ومصادر موثوقة.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F0E8D8'/%3E%3Cpath d='m7 27 11-15 5 7 4-6 8 14H7Z' fill='none' stroke='%23315B47' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="/" aria-label="أماكن — الرئيسية">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M5 27.5 16 12l5.2 7 4.3-5.8L35 27.5H5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 31.5h26M13 23h.1M28 23h.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="28" cy="10" r="3" fill="currentColor"/></svg></span>
+    <span class="brand-word">أماكن<span class="brand-dot">.</span><small>دليل الصورة والمكان</small></span>
+  </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="فتح القائمة"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="التنقل الرئيسي">
+      <a href="/explore/">استكشف</a><a href="/places/" aria-current="page">أماكن التصوير</a><a href="/photographers/">المصورون</a><a href="/services/">الخدمات</a>
+      <a class="nav-cta" href="/publishing-policy/">كيف نضيف إدراجًا؟ <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div></header>
+  <main id="main-content" class="page-shell collection-page" data-page="places" data-kind="place">
+    <section class="page-intro"><a class="back-link" href="/">الرئيسية <span aria-hidden="true">/</span> أماكن التصوير</a><span class="eyebrow">مساحات تُلهم اللقطة</span><h1>أماكن التصوير</h1><p>اكتشف مساحات تصوير متنوعة، مع تفاصيل واضحة عن الموقع والأسعار والمصدر.</p></section>
+    <section class="search-panel" aria-labelledby="search-title">
+    <div class="search-heading"><div><span class="eyebrow">ابحث بطريقتك</span><h2 id="search-title">أين تبدأ فكرتك؟</h2></div><button class="text-button reset-filters" type="button">مسح الاختيارات</button></div>
+    <form class="filters" role="search" onsubmit="return false">
+      <label class="filter-field filter-query"><span>كلمة مفتاحية</span><input id="filter-query" type="search" placeholder="اسم المكان أو الخدمة" autocomplete="off"></label>
+      <label class="filter-field"><span>المنطقة</span><select id="filter-area"><option value="">كل المناطق</option></select></label>
+      <label class="filter-field"><span>نوع الخدمة</span><select id="filter-kind"><option value="">كل الأنواع</option><option value="place">أماكن تصوير</option><option value="photographer">مصورون</option><option value="service">خدمات تصوير</option></select></label>
+      <label class="filter-field"><span>من سعر <small>(اختياري)</small></span><input id="filter-price-min" inputmode="decimal" type="number" min="0" step="any" placeholder="دون حد أدنى"></label>
+      <label class="filter-field"><span>إلى سعر <small>(اختياري)</small></span><input id="filter-price-max" inputmode="decimal" type="number" min="0" step="any" placeholder="دون حد أعلى"></label>
+      <label class="offer-toggle"><input id="filter-offers" type="checkbox"><span class="checkmark" aria-hidden="true"></span><span>عروض فقط</span></label>
+    </form>
+  </section>
+    <section class="results-section" aria-live="polite"><div class="results-heading"><h2>الإدراجات</h2><span class="result-count" id="result-count">0 إدراجات</span></div><div class="listing-grid" id="listing-grid"></div><div class="empty-state" id="empty-state"><div class="empty-art" aria-hidden="true"><span class="empty-sun"></span><span class="empty-hill empty-hill-back"></span><span class="empty-hill empty-hill-front"></span></div><p class="eyebrow">نبدأ بالمعلومة الموثوقة</p><h3 id="empty-title">لا توجد إدراجات منشورة بعد</h3><p id="empty-copy">نضيف الأماكن والخدمات بعد مراجعة التفاصيل والتأكد من الإذن باستخدام المعلومات والصور.</p><a class="button button-outline" href="/publishing-policy/">اقرأ سياسة النشر <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-top">
+    <div class="footer-brand"><a class="brand" href="/" aria-label="أماكن — الرئيسية">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M5 27.5 16 12l5.2 7 4.3-5.8L35 27.5H5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 31.5h26M13 23h.1M28 23h.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="28" cy="10" r="3" fill="currentColor"/></svg></span>
+    <span class="brand-word">أماكن<span class="brand-dot">.</span><small>دليل الصورة والمكان</small></span>
+  </a><p>مساحة واحدة لاكتشاف أماكن التصوير والمواهب والخدمات الإبداعية.</p></div>
+    <div class="footer-links"><span class="footer-label">تصفّح الدليل</span><a href="/places/">أماكن التصوير</a><a href="/photographers/">المصورون</a><a href="/services/">الخدمات</a></div>
+    <div class="footer-links"><span class="footer-label">عن الدليل</span><a href="/publishing-policy/">سياسة النشر والخصوصية</a><a href="/explore/">استكشف كل الإدراجات</a></div>
+  </div><div class="footer-bottom"><span>© 2026 أماكن</span><span>المعلومة الواضحة، والصورة بإذن أصحابها.</span></div></footer>
+  <script type="application/json" id="listings-data">[]</script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
