@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "slug": "golf-session",
+    "approved": true,
+    "kind": "place",
+    "kindLabel": "مكان تصوير",
+    "title": "Golf Session جولف سيشن",
+    "description": "الموقع المعلن: حديقة الجولف، بجوار كلية البنات.",
+    "city": "مدينة نصر",
+    "district": "حديقة الجولف، بجوار كلية البنات",
+    "originalSource": {
+      "label": "صفحة المكان على فيسبوك",
+      "url": "https://www.facebook.com/share/1Mj8GaEuGL/"
+    }
+  }
+]
