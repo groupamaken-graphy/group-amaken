@@ -12,5 +12,36 @@
       "label": "صفحة المكان على فيسبوك",
       "url": "https://www.facebook.com/share/1Mj8GaEuGL/"
     }
+  },
+  {
+    "slug": "karim-ahmed",
+    "approved": true,
+    "kind": "photographer",
+    "kindLabel": "مصور فوتوغرافي",
+    "title": "كريم أحمد",
+    "description": "لقطات مختارة من جلسات تصوير متنوعة في الغردقة والبحر الأحمر.",
+    "metaDescription": "تعرّف على أعمال المصور كريم أحمد، مع مختارات من جلسات تصوير في الغردقة والبحر الأحمر.",
+    "serviceArea": "الغردقة، البحر الأحمر",
+    "originalSource": {
+      "label": "مجلد الصور المقدم للموقع",
+      "url": "https://drive.google.com/drive/folders/1dNFTZ67b6RKQXqc_yN0c6jaSzY84DsUE"
+    },
+    "images": [
+      { "src": "/images/karim-ahmed/01.webp", "alt": "عائلة على الشاطئ وقت الغروب", "caption": "لحظة عائلية عند الغروب", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/02.webp", "alt": "جلسة تصوير لشخصين قرب البحر", "caption": "جلسة لشخصين قرب الماء", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/03.webp", "alt": "جلسة تصوير على شاطئ البحر", "caption": "من أجواء الشاطئ", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/04.webp", "alt": "عائلة على الشاطئ عند الغروب", "caption": "مشهد عائلي على الشاطئ", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/05.webp", "alt": "جلسة تصوير لزوجين على الشاطئ", "caption": "لقطة ثنائية على الشاطئ", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/06.webp", "alt": "جلسة عائلية في حديقة", "caption": "وقت عائلي في المساحات الخضراء", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/07.webp", "alt": "جلسة تصوير في ممر مزهر", "caption": "جلسة في أجواء مزهرة", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/08.webp", "alt": "مجموعة على شاطئ البحر", "caption": "ذكريات على البحر", "width": 1920, "height": 1440, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/09.webp", "alt": "بورتريه وسط حديقة مزهرة", "caption": "بورتريه في ألوان الطبيعة", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/10.webp", "alt": "بورتريه في أجواء طبيعية", "caption": "تفاصيل من جلسة بورتريه", "width": 1275, "height": 1920, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/11.webp", "alt": "جلسة بورتريه بين أشجار النخيل", "caption": "لقطة خارجية بين أشجار النخيل", "width": 1275, "height": 1920, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/12.webp", "alt": "بورتريه قرب الماء وقت الغروب", "caption": "ضوء الغروب يرافق الجلسة", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/13.webp", "alt": "لحظة عائلية عند الغروب", "caption": "ظلال ودفء آخر النهار", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/14.webp", "alt": "جلسة عائلية في الهواء الطلق", "caption": "جلسة عائلية في الهواء الطلق", "width": 1920, "height": 1275, "permissionGranted": true },
+      { "src": "/images/karim-ahmed/15.webp", "alt": "جلسة تصوير لطفلة على الشاطئ", "caption": "ألوان مرحة على الشاطئ", "width": 1275, "height": 1920, "permissionGranted": true }
+    ]
   }
 ]

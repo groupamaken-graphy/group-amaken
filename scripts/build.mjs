@@ -98,7 +98,7 @@ function documentHtml(page, listings, siteUrl, listing = null) {
   <meta name="theme-color" content="#315B47">
 ${metadata(page, listing, siteUrl)}
 ${imagePreload}  <link rel="stylesheet" href="/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F0E8D8'/%3E%3Cpath d='m7 27 11-15 5 7 4-6 8 14H7Z' fill='none' stroke='%23315B47' stroke-width='2'/%3E%3C/svg%3E">
+${listing?.kind === "photographer" ? '  <link rel="stylesheet" href="/photographer.css">\n' : ""}  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F0E8D8'/%3E%3Cpath d='m7 27 11-15 5 7 4-6 8 14H7Z' fill='none' stroke='%23315B47' stroke-width='2'/%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>

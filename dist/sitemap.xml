@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://amaken-session.pages.dev/</loc></url>
-  <url><loc>https://amaken-session.pages.dev/explore/</loc></url>
-  <url><loc>https://amaken-session.pages.dev/places/</loc></url>
-  <url><loc>https://amaken-session.pages.dev/photographers/</loc></url>
-  <url><loc>https://amaken-session.pages.dev/services/</loc></url>
-  <url><loc>https://amaken-session.pages.dev/publishing-policy/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/explore/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/places/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/photographers/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/services/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/publishing-policy/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/listing/golf-session/</loc></url>
+  <url><loc>https://group-amaken.pages.dev/listing/karim-ahmed/</loc></url>
 </urlset>

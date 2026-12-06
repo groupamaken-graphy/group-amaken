@@ -123,6 +123,34 @@ function detailPage(listing) {
   return `<main id="main-content" class="page-shell detail-page" data-page="detail"><a class="back-link" href="/explore/">العودة إلى الاستكشاف</a><div class="detail-header"><span class="eyebrow">${escapeHtml(listing.kindLabel || "إدراج موثّق")}</span><h1>${title}</h1>${location ? `<p class="detail-location">⌖ ${location}</p>` : ""}</div><div class="detail-layout"><div class="detail-main">${imageMarkup}<section class="detail-description"><h2>عن الإدراج</h2><p>${escapeHtml(listing.description || "لم يُضف وصف لهذا الإدراج.")}</p></section><section class="detail-source"><span>المصدر</span>${source}</section></div><aside class="detail-aside">${price}${listing.offer && listing.offerText ? `<div class="offer-note"><span>عرض متاح</span><strong>${escapeHtml(listing.offerText)}</strong></div>` : ""}${contact}</aside></div></main>`;
 }
 
+function photographerDetailPage(listing) {
+  const title = escapeHtml(listing.title);
+  const images = Array.isArray(listing.images)
+    ? listing.images.filter((image) => image && image.permissionGranted === true && image.src && /^(\/|https?:\/\/)/i.test(image.src))
+    : [];
+  const [cover, ...gallery] = images;
+  const serviceArea = typeof listing.serviceArea === "string" ? listing.serviceArea.trim() : "";
+  const renderImage = (image, eager = false) => {
+    const width = Number.isInteger(image.width) && image.width > 0 ? ` width="${image.width}"` : "";
+    const height = Number.isInteger(image.height) && image.height > 0 ? ` height="${image.height}"` : "";
+    return `<img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt || listing.title)}"${width}${height} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}>`;
+  };
+  const galleryMarkup = gallery.map((image) => `<figure class="photographer-gallery-item">${renderImage(image)}${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`).join("");
+  const sourceUrl = safeHref(listing.originalSource?.url || "");
+  const source = sourceUrl !== "#" ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(listing.originalSource?.label || "مصدر الصور")} <span aria-hidden="true">↗</span></a>` : "";
+  const contactUrl = safeHref(listing.contact?.url || "");
+  const contact = contactUrl !== "#" ? `<a class="button button-dark photographer-contact" href="${escapeHtml(contactUrl)}"${/^https?:/i.test(contactUrl) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(listing.contact.label || "تواصل مع المصور")} <span aria-hidden="true">↗</span></a>` : "";
+  return `<main id="main-content" class="page-shell photographer-page" data-page="detail">
+    <a class="back-link" href="/photographers/">العودة إلى المصورين</a>
+    <section class="photographer-hero" aria-labelledby="photographer-title">
+      <div class="photographer-hero-copy"><span class="eyebrow">${escapeHtml(listing.kindLabel || "مصور فوتوغرافي")}</span><h1 id="photographer-title">${title}</h1><p class="photographer-lede">${escapeHtml(listing.description || "")}</p>${serviceArea ? `<p class="photographer-area"><span>مواقع الجلسات</span><strong>${escapeHtml(serviceArea)}</strong></p>` : ""}${contact}</div>
+      <figure class="photographer-cover">${cover ? renderImage(cover, true) : ""}</figure>
+    </section>
+    ${galleryMarkup ? `<section class="photographer-gallery" aria-labelledby="photographer-gallery-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">من خلف العدسة</span><h2 id="photographer-gallery-title">مختارات من أعمال ${title}</h2></div><p>لحظات من جلسات تصوير متنوعة في البحر الأحمر.</p></div><div class="photographer-gallery-grid">${galleryMarkup}</div></section>` : ""}
+    ${source ? `<footer class="photographer-source"><span>مصدر الصور</span>${source}</footer>` : ""}
+  </main>`;
+}
+
 export function pageBody(page, listings = [], listing = null) {
   if (page.key === "home") return homePage(listings);
   if (page.key === "policy") return policyPage();
@@ -130,7 +158,7 @@ export function pageBody(page, listings = [], listing = null) {
   if (page.key === "photographers") return collectionPage({ title: "المصورون", intro: "تصفّح ملفات المصورين وخدماتهم، وتواصل مباشرة من خلال بيانات الإدراج المعتمدة.", kind: "photographer", active: page.path, pageKey: page.key, eyebrow: "من خلف العدسة", listings });
   if (page.key === "services") return collectionPage({ title: "خدمات التصوير", intro: "خدمات وتجهيزات تساعدك على إعداد جلسة التصوير، بتفاصيل تُراجع قبل النشر.", kind: "service", active: page.path, pageKey: page.key, eyebrow: "تفاصيل تُكمل المشهد", listings });
   if (page.key === "explore") return collectionPage({ title: "استكشف الدليل", intro: "ابحث بين أماكن التصوير والمصورين والخدمات، وصفِّ النتائج بحسب المنطقة والسعر والعروض.", kind: "", active: page.path, pageKey: page.key, eyebrow: "كل الخيارات في مكان واحد", listings });
-  return detailPage(listing);
+  return listing?.kind === "photographer" ? photographerDetailPage(listing) : detailPage(listing);
 }
 
 export function clientScriptData(listings) {
