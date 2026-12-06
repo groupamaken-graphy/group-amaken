@@ -24,6 +24,20 @@
     "description": "لقطات مختارة من جلسات تصوير متنوعة في الغردقة والبحر الأحمر.",
     "metaDescription": "تعرّف على أعمال المصور كريم أحمد، مع مختارات من جلسات تصوير في الغردقة والبحر الأحمر.",
     "serviceArea": "الغردقة، البحر الأحمر",
+    "contact": {
+      "label": "واتساب: 01030730924",
+      "url": "https://wa.me/201030730924"
+    },
+    "socialLinks": [
+      {
+        "label": "فيسبوك",
+        "url": "https://www.facebook.com/amaken.photograph/"
+      },
+      {
+        "label": "إنستغرام",
+        "url": "https://www.instagram.com/karemahmed1391989?igsh=MzRlODBiNWFlZA=="
+      }
+    ],
     "originalSource": {
       "label": "مجلد الصور المقدم للموقع",
       "url": "https://drive.google.com/drive/folders/1dNFTZ67b6RKQXqc_yN0c6jaSzY84DsUE"

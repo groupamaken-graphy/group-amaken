@@ -79,6 +79,42 @@
   margin-top: 22px;
 }
 
+.photographer-social {
+  margin-top: 18px;
+}
+
+.photographer-social-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.photographer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.photographer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.photographer-social-links a:hover,
+.photographer-social-links a:focus-visible {
+  border-color: var(--green);
+  background: var(--cream);
+}
+
 .photographer-gallery {
   margin-top: 76px;
 }

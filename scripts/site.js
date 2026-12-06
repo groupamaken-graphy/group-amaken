@@ -140,10 +140,19 @@ function photographerDetailPage(listing) {
   const source = sourceUrl !== "#" ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(listing.originalSource?.label || "مصدر الصور")} <span aria-hidden="true">↗</span></a>` : "";
   const contactUrl = safeHref(listing.contact?.url || "");
   const contact = contactUrl !== "#" ? `<a class="button button-dark photographer-contact" href="${escapeHtml(contactUrl)}"${/^https?:/i.test(contactUrl) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(listing.contact.label || "تواصل مع المصور")} <span aria-hidden="true">↗</span></a>` : "";
+  const socialLinks = (Array.isArray(listing.socialLinks) ? listing.socialLinks : [])
+    .map((item) => {
+      const href = safeHref(item?.url || "");
+      if (href === "#" || !/^https?:\/\//i.test(href)) return "";
+      return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label || "حساب اجتماعي")} <span aria-hidden="true">↗</span></a>`;
+    })
+    .filter(Boolean)
+    .join("");
+  const social = socialLinks ? `<nav class="photographer-social" aria-label="وسائل التواصل الاجتماعي"><span class="photographer-social-label">وسائل التواصل الاجتماعي</span><div class="photographer-social-links">${socialLinks}</div></nav>` : "";
   return `<main id="main-content" class="page-shell photographer-page" data-page="detail">
     <a class="back-link" href="/photographers/">العودة إلى المصورين</a>
     <section class="photographer-hero" aria-labelledby="photographer-title">
-      <div class="photographer-hero-copy"><span class="eyebrow">${escapeHtml(listing.kindLabel || "مصور فوتوغرافي")}</span><h1 id="photographer-title">${title}</h1><p class="photographer-lede">${escapeHtml(listing.description || "")}</p>${serviceArea ? `<p class="photographer-area"><span>مواقع الجلسات</span><strong>${escapeHtml(serviceArea)}</strong></p>` : ""}${contact}</div>
+      <div class="photographer-hero-copy"><span class="eyebrow">${escapeHtml(listing.kindLabel || "مصور فوتوغرافي")}</span><h1 id="photographer-title">${title}</h1><p class="photographer-lede">${escapeHtml(listing.description || "")}</p>${serviceArea ? `<p class="photographer-area"><span>مواقع الجلسات</span><strong>${escapeHtml(serviceArea)}</strong></p>` : ""}${contact}${social}</div>
       <figure class="photographer-cover">${cover ? renderImage(cover, true) : ""}</figure>
     </section>
     ${galleryMarkup ? `<section class="photographer-gallery" aria-labelledby="photographer-gallery-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">من خلف العدسة</span><h2 id="photographer-gallery-title">مختارات من أعمال ${title}</h2></div><p>لحظات من جلسات تصوير متنوعة في البحر الأحمر.</p></div><div class="photographer-gallery-grid">${galleryMarkup}</div></section>` : ""}
