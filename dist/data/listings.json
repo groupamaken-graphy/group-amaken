@@ -13,7 +13,8 @@
       "url": "https://www.facebook.com/share/1Mj8GaEuGL/"
     },
     "offer": false,
-    "images": []
+    "images": [],
+    "sessions": []
   },
   {
     "slug": "karim-ahmed",
@@ -162,6 +163,370 @@
         "width": 1275,
         "height": 1920,
         "permissionGranted": true
+      }
+    ],
+    "offer": false,
+    "sessions": []
+  },
+  {
+    "slug": "ibrahim-matar",
+    "approved": true,
+    "kind": "photographer",
+    "kindLabel": "مصور فوتوغرافي",
+    "title": "إبراهيم مطر",
+    "description": "ملف أعمال المصور إبراهيم مطر، يضم جلسات تصوير في أماكن متنوعة. اطلع على تفاصيل الجلسة واحجز موعدك عبر واتساب.",
+    "metaDescription": "تعرّف على أعمال المصور إبراهيم مطر، وشاهد جلسة زفاف فلامنجو لوكيشن واحجز موعد التصوير عبر واتساب.",
+    "serviceArea": "المظلات، شبرا، القاهرة",
+    "city": "القاهرة",
+    "district": "المظلات، شبرا",
+    "contact": {
+      "label": "حجز موعد 📅",
+      "url": "/photographers/ibrahim-matar/sessions/flamingo-wedding/#booking"
+    },
+    "originalSource": {
+      "label": "مجلد صور جلسة فلامنجو لوكيشن",
+      "url": "https://drive.google.com/drive/folders/1-0tRvYv-rB46gyFSl0AwrDKJtQpBboEZ"
+    },
+    "images": [
+      {
+        "src": "/images/flamingo-wedding/22.webp",
+        "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+        "width": 1800,
+        "height": 1201,
+        "permissionGranted": true
+      }
+    ],
+    "sessions": [
+      {
+        "slug": "flamingo-wedding",
+        "title": "جلسة زفاف في فلامنجو لوكيشن",
+        "kindLabel": "جلسة تصوير زفاف",
+        "description": "جلسة تصوير زفاف في فلامنجو لوكيشن من تصوير المصور إبراهيم مطر.",
+        "metaDescription": "شاهد صور جلسة زفاف فلامنجو لوكيشن من تصوير إبراهيم مطر، واحجز موعدك عبر واتساب.",
+        "address": "فلامنجو لوكيشن، أمام نادي اسكو، بجوار نقطة شرطة منية السيرج، المظلات، شبرا.",
+        "locationUrl": "https://maps.app.goo.gl/PerMudyqvQ7AgNiNA?g_st=ic",
+        "cover": "/images/flamingo-wedding/22.webp",
+        "images": [
+          {
+            "src": "/images/flamingo-wedding/01.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/02.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/03.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/04.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/05.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/06.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/07.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/08.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/09.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/10.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/11.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/12.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/13.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/14.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/15.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/16.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/17.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/18.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/19.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/20.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/21.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/22.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1800,
+            "height": 1201,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/23.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/24.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1800,
+            "height": 1201,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/25.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/26.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/27.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/28.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/29.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/30.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/31.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1800,
+            "height": 1201,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/32.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/33.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/34.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/35.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/36.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/37.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/38.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/39.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/40.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/41.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/42.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/43.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/44.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1201,
+            "height": 1800,
+            "permissionGranted": true
+          },
+          {
+            "src": "/images/flamingo-wedding/45.webp",
+            "alt": "لقطة من جلسة زفاف في فلامنجو لوكيشن",
+            "width": 1800,
+            "height": 1201,
+            "permissionGranted": true
+          }
+        ],
+        "sourceUrl": "https://drive.google.com/drive/folders/1-0tRvYv-rB46gyFSl0AwrDKJtQpBboEZ",
+        "photographerSlug": "ibrahim-matar",
+        "photographerName": "إبراهيم مطر",
+        "whatsappPhone": "201069216204"
       }
     ],
     "offer": false

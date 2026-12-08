@@ -149,20 +149,65 @@ function photographerDetailPage(listing) {
     .filter(Boolean)
     .join("");
   const social = socialLinks ? `<nav class="photographer-social" aria-label="وسائل التواصل الاجتماعي"><span class="photographer-social-label">وسائل التواصل الاجتماعي</span><div class="photographer-social-links">${socialLinks}</div></nav>` : "";
+  const sessions = Array.isArray(listing.sessions) ? listing.sessions : [];
+  const sessionsMarkup = sessions.length ? `<section class="photographer-sessions" aria-labelledby="photographer-sessions-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">من أعمال المصور</span><h2 id="photographer-sessions-title">جلسات التصوير</h2></div><p>تصفّح كل جلسة في صفحة مستقلة، وشاهد صورها وتفاصيل موقعها.</p></div><div class="session-card-grid">${sessions.map((session) => {
+    const href = `/photographers/${encodeURIComponent(listing.slug)}/sessions/${encodeURIComponent(session.slug)}/`;
+    const image = session.cover || session.images?.[0]?.src || "";
+    const count = Array.isArray(session.images) ? session.images.length : 0;
+    return `<article class="session-card"><a class="session-card-media" href="${href}" aria-label="عرض ${escapeHtml(session.title)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(session.title)}" loading="lazy" decoding="async"><span>${new Intl.NumberFormat("ar-EG").format(count)} صورة</span></a><div class="session-card-body"><span class="eyebrow">${escapeHtml(session.kindLabel || "جلسة تصوير")}</span><h3><a href="${href}">${escapeHtml(session.title)}</a></h3><p>${escapeHtml(session.address || session.description || "جلسة تصوير من أعمال المصور.")}</p><div class="session-card-actions"><a class="session-card-details" href="${href}">عرض الجلسة <span aria-hidden="true">↗</span></a><a class="session-card-booking" href="${href}#booking">حجز موعد 📅</a></div></div></article>`;
+  }).join("")}</div></section>` : "";
   return `<main id="main-content" class="page-shell photographer-page" data-page="detail">
     <a class="back-link" href="/photographers/">العودة إلى المصورين</a>
     <section class="photographer-hero" aria-labelledby="photographer-title">
       <div class="photographer-hero-copy"><span class="eyebrow">${escapeHtml(listing.kindLabel || "مصور فوتوغرافي")}</span><h1 id="photographer-title">${title}</h1><p class="photographer-lede">${escapeHtml(listing.description || "")}</p>${serviceArea ? `<p class="photographer-area"><span>مواقع الجلسات</span><strong>${escapeHtml(serviceArea)}</strong></p>` : ""}${contact}${social}</div>
       <figure class="photographer-cover">${cover ? renderImage(cover, true) : ""}</figure>
     </section>
+    ${sessionsMarkup}
     ${galleryMarkup ? `<section class="photographer-gallery" aria-labelledby="photographer-gallery-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">من خلف العدسة</span><h2 id="photographer-gallery-title">مختارات من أعمال ${title}</h2></div><p>لحظات من جلسات تصوير متنوعة في البحر الأحمر.</p></div><div class="photographer-gallery-grid">${galleryMarkup}</div></section>` : ""}
     ${source ? `<footer class="photographer-source"><span>مصدر الصور</span>${source}</footer>` : ""}
+  </main>`;
+}
+
+function sessionPage(session) {
+  const images = Array.isArray(session.images) ? session.images.filter((image) => image?.permissionGranted === true && image.src) : [];
+  const cover = images.find((image) => image.src === session.cover) || images[0];
+  const gallery = images.filter((image) => image !== cover);
+  const photographerName = escapeHtml(session.photographerName || "المصور");
+  const photographerPath = `/listing/${encodeURIComponent(session.photographerSlug || "")}/`;
+  const mapUrl = safeHref(session.locationUrl || "");
+  const photoMarkup = gallery.map((image, index) => {
+    const width = Number.isInteger(image.width) && image.width > 0 ? ` width="${image.width}"` : "";
+    const height = Number.isInteger(image.height) && image.height > 0 ? ` height="${image.height}"` : "";
+    const alt = image.alt || `لقطة ${index + 2} من ${session.title}`;
+    return `<button class="session-gallery-item" type="button" data-lightbox-src="${escapeHtml(image.src)}" data-lightbox-alt="${escapeHtml(alt)}" aria-label="تكبير ${escapeHtml(alt)}"><img src="${escapeHtml(image.src)}" alt="${escapeHtml(alt)}"${width}${height} loading="lazy" decoding="async"><span aria-hidden="true">تكبير الصورة</span></button>`;
+  }).join("");
+  const map = mapUrl !== "#" ? `<a class="session-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">افتح الموقع على الخريطة <span aria-hidden="true">↗</span></a>` : "";
+  const sourceUrl = safeHref(session.sourceUrl || "");
+  const source = sourceUrl !== "#" ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">مصدر صور الجلسة <span aria-hidden="true">↗</span></a>` : "";
+  return `<main id="main-content" class="page-shell session-page" data-page="session">
+    <nav class="session-breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/photographers/">المصورون</a><span aria-hidden="true">/</span><a href="${photographerPath}">${photographerName}</a><span aria-hidden="true">/</span><span>${escapeHtml(session.title)}</span></nav>
+    <section class="session-hero" aria-labelledby="session-title">
+      <figure class="session-hero-image">${cover ? `<img src="${escapeHtml(cover.src)}" alt="${escapeHtml(cover.alt || session.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" fetchpriority="high" decoding="async">` : ""}</figure>
+      <div class="session-hero-copy"><span class="eyebrow">${escapeHtml(session.kindLabel || "جلسة تصوير")}</span><h1 id="session-title">${escapeHtml(session.title)}</h1><p>${escapeHtml(session.description || "جلسة تصوير من أعمال المصور.")}</p><div class="session-hero-facts"><div><span>المصور</span><a href="${photographerPath}">${photographerName}</a></div><div><span>الموقع</span><strong>فلامنجو لوكيشن، شبرا</strong></div><div><span>صور الجلسة</span><strong>${new Intl.NumberFormat("ar-EG").format(images.length)} صورة</strong></div></div><a class="button button-dark session-hero-booking" href="#booking">حجز موعد 📅</a></div>
+    </section>
+    <section class="session-location" aria-labelledby="session-location-title"><div><span class="eyebrow">موقع التصوير</span><h2 id="session-location-title">فلامنجو لوكيشن</h2><p>${escapeHtml(session.address || "")}</p></div>${map}</section>
+    <section class="session-gallery" aria-labelledby="session-gallery-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">تفاصيل من الجلسة</span><h2 id="session-gallery-title">صور جلسة فلامنجو</h2></div><p>اختر أي صورة لعرضها بحجم أكبر.</p></div><div class="session-gallery-grid">${photoMarkup}</div></section>
+    <section class="session-booking" id="booking" aria-labelledby="booking-title"><div class="session-booking-copy"><span class="eyebrow">خطوتك التالية</span><h2 id="booking-title">احجز موعد جلستك</h2><p>اكتب اسمك وتاريخ المناسبة والساعة المناسبة. ستُفتح رسالة جاهزة بتفاصيل هذه الجلسة لإرسالها إلى المصور عبر واتساب.</p><p class="session-booking-note">سيؤكد المصور توافر الموعد بعد استلام طلبك.</p></div><form class="session-booking-form" data-whatsapp-phone="${escapeHtml(session.whatsappPhone || "")}" data-session-name="${escapeHtml(session.title)}" data-session-address="${escapeHtml(session.address || "")}">
+      <label for="booking-name">الاسم</label><input id="booking-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك">
+      <label for="booking-date">تاريخ المناسبة</label><input id="booking-date" name="date" type="date" required>
+      <label for="booking-time">الساعة المناسبة للتصوير</label><input id="booking-time" name="time" type="time" required>
+      <button class="button button-dark" type="submit">تأكيد على واتساب <span aria-hidden="true">↗</span></button>
+      <p class="session-form-status" aria-live="polite"></p>
+    </form></section>
+    <footer class="session-source"><span>المصور: <a href="${photographerPath}">${photographerName}</a></span>${source}</footer>
+    <dialog class="photo-lightbox" aria-label="عرض صورة من الجلسة"><form method="dialog"><button class="lightbox-close" aria-label="إغلاق الصورة">إغلاق <span aria-hidden="true">×</span></button></form><img class="lightbox-image" alt=""><p class="lightbox-caption"></p></dialog>
   </main>`;
 }
 
 export function pageBody(page, listings = [], listing = null) {
   if (page.key === "home") return homePage(listings);
   if (page.key === "policy") return policyPage();
+  if (page.key === "session") return sessionPage(listing || {});
   if (page.key === "places") return collectionPage({ title: "أماكن التصوير", intro: "اكتشف مساحات تصوير متنوعة، مع تفاصيل واضحة عن الموقع والأسعار والمصدر.", kind: "place", active: page.path, pageKey: page.key, eyebrow: "مساحات تُلهم اللقطة", listings });
   if (page.key === "photographers") return collectionPage({ title: "المصورون", intro: "تصفّح ملفات المصورين وخدماتهم، وتواصل مباشرة من خلال بيانات الإدراج المعتمدة.", kind: "photographer", active: page.path, pageKey: page.key, eyebrow: "من خلف العدسة", listings });
   if (page.key === "services") return collectionPage({ title: "خدمات التصوير", intro: "خدمات وتجهيزات تساعدك على إعداد جلسة التصوير، بتفاصيل تُراجع قبل النشر.", kind: "service", active: page.path, pageKey: page.key, eyebrow: "تفاصيل تُكمل المشهد", listings });

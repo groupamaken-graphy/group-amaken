@@ -27,6 +27,12 @@ function validateSiteUrl(value) {
   }
 }
 
+function safeImages(images) {
+  return Array.isArray(images)
+    ? images.filter((image) => image?.permissionGranted === true && typeof image.src === "string" && (/^\/(?!\/)/.test(image.src) || isWebUrl(image.src)))
+    : [];
+}
+
 function safeListings(listings) {
   if (!Array.isArray(listings)) throw new Error("content/listings.json must contain a JSON array");
   const slugs = new Set();
@@ -50,10 +56,17 @@ function safeListings(listings) {
       clean.offer = false;
       delete clean.offerText;
     }
-    clean.images = Array.isArray(clean.images)
-      ? clean.images.filter((image) => image?.permissionGranted === true && typeof image.src === "string" && (/^\/(?!\/)/.test(image.src) || isWebUrl(image.src)))
-      : [];
-    if (clean.contact?.url && !/^(mailto:|tel:|https?:\/\/)/i.test(clean.contact.url)) delete clean.contact;
+    clean.images = safeImages(clean.images);
+    clean.sessions = Array.isArray(clean.sessions) ? clean.sessions.filter((session) => session && typeof session.slug === "string" && slugPattern.test(session.slug) && typeof session.title === "string" && session.title.trim()).map((session) => {
+      const safeSession = { ...session, images: safeImages(session.images) };
+      if (!safeSession.images.length) return null;
+      if (!safeSession.images.some((image) => image.src === safeSession.cover)) safeSession.cover = safeSession.images[0].src;
+      if (!isWebUrl(safeSession.locationUrl)) delete safeSession.locationUrl;
+      if (!isWebUrl(safeSession.sourceUrl)) delete safeSession.sourceUrl;
+      if (!/^\d{8,15}$/.test(String(safeSession.whatsappPhone || ""))) delete safeSession.whatsappPhone;
+      return safeSession;
+    }).filter(Boolean) : [];
+    if (clean.contact?.url && !/^(mailto:|tel:|https?:\/\/)/i.test(clean.contact.url) && !/^\/(?!\/)/.test(clean.contact.url)) delete clean.contact;
     approved.push(clean);
   }
   return approved;
@@ -90,7 +103,7 @@ function documentHtml(page, listings, siteUrl, listing = null) {
   const body = pageBody(page, listings, listing);
   const json = clientScriptData(listings);
   const imagePreload = page.key === "home" ? '  <link rel="preload" as="image" href="/images/hero-amaken-web.jpg" fetchpriority="high">\n' : "";
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
@@ -98,7 +111,7 @@ function documentHtml(page, listings, siteUrl, listing = null) {
   <meta name="theme-color" content="#315B47">
 ${metadata(page, listing, siteUrl)}
 ${imagePreload}  <link rel="stylesheet" href="/styles.css">
-${listing?.kind === "photographer" ? '  <link rel="stylesheet" href="/photographer.css">\n' : ""}  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F0E8D8'/%3E%3Cpath d='m7 27 11-15 5 7 4-6 8 14H7Z' fill='none' stroke='%23315B47' stroke-width='2'/%3E%3C/svg%3E">
+  ${listing?.kind === "photographer" || page.key === "session" ? '  <link rel="stylesheet" href="/photographer.css">\n' : ""}  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F0E8D8'/%3E%3Cpath d='m7 27 11-15 5 7 4-6 8 14H7Z' fill='none' stroke='%23315B47' stroke-width='2'/%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
@@ -110,6 +123,7 @@ ${listing?.kind === "photographer" ? '  <link rel="stylesheet" href="/photograph
 </body>
 </html>
 `;
+  return html.replace(/[ \t]+$/gm, "");
 }
 
 const descriptions = {
@@ -126,7 +140,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 const rawListings = JSON.parse(await readFile(path.join(root, "content/listings.json"), "utf8"));
 const listings = safeListings(rawListings);
-const siteUrl = validateSiteUrl(process.env.SITE_URL || "https://amaken-session.pages.dev");
+const siteUrl = validateSiteUrl(process.env.SITE_URL || "https://group-amaken.pages.dev");
 await cp(path.join(root, "public"), output, { recursive: true });
 await rm(path.join(output, "images/hero-amaken.jpg"), { force: true });
 await mkdir(path.join(output, "data"), { recursive: true });
@@ -151,6 +165,23 @@ for (const listing of listings) {
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl, listing), "utf8");
   sitemapPaths.push(page.path);
+}
+
+for (const photographer of listings.filter((item) => item.kind === "photographer")) {
+  for (const session of photographer.sessions || []) {
+    const page = {
+      key: "session",
+      path: `/photographers/${photographer.slug}/sessions/${session.slug}/`,
+      title: session.title,
+      description: session.metaDescription || session.description || `صور جلسة تصوير من أعمال ${photographer.title}.`,
+      navActive: "/photographers/"
+    };
+    const sessionListing = { ...session, kind: "session", photographerName: photographer.title, photographerSlug: photographer.slug };
+    const directory = path.join(output, "photographers", photographer.slug, "sessions", session.slug);
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl, sessionListing), "utf8");
+    sitemapPaths.push(page.path);
+  }
 }
 
 if (siteUrl) {

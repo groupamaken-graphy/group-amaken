@@ -95,4 +95,68 @@
     toggle.setAttribute("aria-label", expanded ? "فتح القائمة" : "إغلاق القائمة");
     nav?.classList.toggle("is-open", !expanded);
   });
+
+  const bookingForm = document.querySelector(".session-booking-form");
+  if (bookingForm) {
+    const dateInput = bookingForm.querySelector('[name="date"]');
+    const status = bookingForm.querySelector(".session-form-status");
+    if (dateInput) {
+      const today = new Date();
+      dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    }
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nameInput = bookingForm.querySelector('[name="name"]');
+      const name = nameInput?.value.trim() || "";
+      const date = dateInput?.value || "";
+      const time = bookingForm.querySelector('[name="time"]')?.value || "";
+      const phone = String(bookingForm.dataset.whatsappPhone || "").replace(/\D/g, "");
+      if (!name) {
+        nameInput?.setCustomValidity("من فضلك اكتب اسمك.");
+        nameInput?.reportValidity();
+        return;
+      }
+      nameInput?.setCustomValidity("");
+      if (!date || !time || !/^\d{8,15}$/.test(phone)) {
+        if (status) status.textContent = "تعذّر تجهيز الطلب الآن. تحقق من البيانات وحاول مرة أخرى.";
+        return;
+      }
+      const [year, month, day] = date.split("-").map(Number);
+      const [hour, minute] = time.split(":").map(Number);
+      const dateText = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(year, month - 1, day, 12));
+      const timeText = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", hourCycle: "h12" }).format(new Date(2000, 0, 1, hour, minute));
+      const message = [
+        `مرحبًا أستاذ إبراهيم، أرغب في حجز موعد لجلسة التصوير: ${bookingForm.dataset.sessionName || "جلسة التصوير"}.`,
+        `الاسم: ${name}`,
+        `تاريخ المناسبة: ${dateText}`,
+        `الساعة المناسبة للتصوير: ${timeText}`,
+        `الموقع: ${bookingForm.dataset.sessionAddress || "فلامنجو لوكيشن، شبرا"}`
+      ].join("\n");
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      if (!opened) window.location.assign(whatsappUrl);
+    });
+  }
+
+  const lightbox = document.querySelector(".photo-lightbox");
+  const lightboxImage = lightbox?.querySelector(".lightbox-image");
+  const lightboxCaption = lightbox?.querySelector(".lightbox-caption");
+  document.querySelectorAll(".session-gallery-item").forEach((button) => {
+    button.addEventListener("click", () => {
+      const src = button.dataset.lightboxSrc;
+      if (!src || !lightbox || !lightboxImage) {
+        if (src) window.open(src, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const alt = button.dataset.lightboxAlt || "صورة من جلسة التصوير";
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      if (lightboxCaption) lightboxCaption.textContent = alt;
+      if (typeof lightbox.showModal === "function") lightbox.showModal();
+      else window.open(src, "_blank", "noopener,noreferrer");
+    });
+  });
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
 })();
