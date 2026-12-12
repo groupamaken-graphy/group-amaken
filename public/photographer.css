@@ -237,23 +237,17 @@
 
 /* Photographer session cards and detail pages */
 .photographer-sessions{margin-top:72px}
-.session-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
-.session-card{display:grid;grid-template-columns:minmax(180px,.86fr) minmax(0,1.14fr);min-width:0;background:#fff;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
-.session-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(30,56,41,.1)}
-.session-card-media{position:relative;display:block;min-height:100%;overflow:hidden;background:var(--cream)}
-.session-card-media img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;transition:transform .35s}
+.session-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.session-card{position:relative;min-width:0;aspect-ratio:4/3;overflow:hidden;background:var(--cream);transition:transform .2s,box-shadow .2s}
+.session-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(30,56,41,.16)}
+.session-card-media{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:var(--green-deep);color:#fff}
+.session-card-media::after{position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,rgba(20,35,27,.82));content:"";pointer-events:none}
+.session-card-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .session-card:hover .session-card-media img{transform:scale(1.035)}
-.session-card-media>span{position:absolute;inset-inline-start:12px;bottom:12px;padding:5px 10px;background:rgba(248,245,238,.94);color:var(--green-deep);font-size:11px;font-weight:700}
-.session-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
-.session-card-body .eyebrow{font-size:10px}
-.session-card-body h3{margin:7px 0 4px;color:var(--green-deep);font-size:20px;line-height:1.45}
-.session-card-body>p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-.session-card-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding-top:20px}
-.session-card-details{color:var(--green);font-size:12px;font-weight:700}
-.session-card-details span{margin-inline-start:5px}
-.session-card-booking{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;background:var(--green);color:#fff;font-size:12px;font-weight:700}
-.session-card-booking:hover{background:var(--green-deep)}
-.session-listing-card .card-photo-count{color:var(--muted);font-size:11px}
+.session-card-photo-count{position:absolute;top:13px;inset-inline-start:13px;padding:5px 10px;background:rgba(248,245,238,.94);color:var(--green-deep);font-size:11px;font-weight:700}
+.session-card-title{position:absolute;inset-inline:18px;bottom:16px;color:#fff;font-size:clamp(17px,2vw,22px);font-weight:700;line-height:1.5}
+.session-card-arrow{position:absolute;top:13px;inset-inline-end:13px;display:grid;width:34px;height:34px;place-items:center;background:rgba(32,61,49,.76);color:#fff;font-size:16px}
+.session-card-media:focus-visible{outline:3px solid #d9b978;outline-offset:-3px}
 
 .session-page{padding-top:30px;padding-bottom:88px}
 .session-breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:18px;color:var(--muted);font-size:11px}
@@ -265,7 +259,7 @@
 .session-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(27px,4vw,56px)}
 .session-hero-copy h1{margin:8px 0 12px;color:var(--green-deep);font-size:clamp(34px,4.4vw,52px);line-height:1.25;letter-spacing:-1.1px}
 .session-hero-copy>p{max-width:42ch;margin:0;color:var(--muted);font-size:14px;line-height:1.9}
-.session-hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;width:100%;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.session-hero-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:100%;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 .session-hero-facts>div{display:flex;flex-direction:column;gap:3px;min-width:0}
 .session-hero-facts span{color:var(--muted);font-size:10px}
 .session-hero-facts strong,.session-hero-facts a{color:var(--green);font-size:12px;font-weight:700;line-height:1.6}
@@ -274,14 +268,6 @@
 .session-location-copy{min-width:0}
 .session-location h2{margin:4px 0 2px;color:var(--green-deep);font-size:21px}
 .session-location p{max-width:70ch;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-.location-status{display:inline-flex;margin-top:12px;padding:5px 9px;background:#f3ead8;color:#76552e;font-size:10px;font-weight:700}
-.location-status.is-verified{background:#e3eee4;color:var(--green)}
-.session-location .session-map-note{margin-top:8px;font-size:11px}
-.session-location-sources{display:grid;gap:6px;margin:12px 0 14px}
-.session-location-sources>span{color:var(--muted);font-size:10px}
-.session-location-sources>div{display:flex;flex-wrap:wrap;gap:7px 12px}
-.session-location-sources a{color:var(--green);font-size:10px;font-weight:700;line-height:1.6}
-.session-location-sources a span{margin-inline-start:3px}
 .session-location-map{min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--cream)}
 .session-location-map iframe{display:block;width:100%;height:320px;border:0}
 .session-map-unavailable{display:grid;min-height:240px;place-items:center;color:var(--muted);font-size:12px}
@@ -325,8 +311,6 @@
 }
 @media(max-width:760px){
   .photographer-sessions{margin-top:52px}
-  .session-card{grid-template-columns:minmax(125px,.8fr) minmax(0,1.2fr)}
-  .session-card-media img{min-height:235px}
   .session-hero{grid-template-columns:1fr}
   .session-hero-image{grid-row:1;min-height:0;aspect-ratio:16/10}
   .session-hero-image img{min-height:0;height:100%}
@@ -343,10 +327,6 @@
   .session-booking-form{padding:18px}
 }
 @media(max-width:450px){
-  .session-card{grid-template-columns:1fr}
-  .session-card-media img{min-height:0;aspect-ratio:16/10}
-  .session-card-body{padding:18px}
-  .session-card-actions{justify-content:flex-start}
   .session-breadcrumbs{gap:6px;font-size:10px}
   .session-hero-facts{grid-template-columns:1fr 1fr}
   .session-hero-facts>div:last-child{grid-column:1/-1}

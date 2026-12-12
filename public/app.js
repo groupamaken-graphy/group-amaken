@@ -28,11 +28,12 @@
     });
 
     function card(item) {
+      const displayTitle = item.kind === "session" ? (item.placeName || item.title) : item.title;
       const location = [item.district, item.city].filter(Boolean).map(esc).join("، ");
       const image = item.kind === "session"
         ? (item.images || []).find((entry) => entry?.permissionGranted === true && entry.src === item.cover) || item.images?.find((entry) => entry?.permissionGranted === true)
         : Array.isArray(item.images) && item.images.find((entry) => entry?.permissionGranted === true && entry.src && (/^\/(?!\/)/.test(entry.src) || /^https?:\/\//i.test(entry.src)));
-      const imageHtml = image ? `<img src="${esc(image.src)}" alt="${esc(image.alt || item.title)}" loading="lazy">` : `<span class="card-art" aria-hidden="true"><span>أ.</span></span>`;
+      const imageHtml = image ? `<img src="${esc(image.src)}" alt="${esc(image.alt || displayTitle)}" loading="lazy">` : `<span class="card-art" aria-hidden="true"><span>أ.</span></span>`;
       const from = Number.isFinite(item.priceFrom) && item.priceFrom >= 0 ? new Intl.NumberFormat("ar").format(item.priceFrom) : "";
       const to = Number.isFinite(item.priceTo) && item.priceTo >= item.priceFrom ? new Intl.NumberFormat("ar").format(item.priceTo) : "";
       const price = from ? `<span class="card-price">${to && to !== from ? `من ${from} إلى ${to}` : `يبدأ من ${from}`}${item.currency ? ` ${esc(item.currency)}` : ""}</span>` : "";
@@ -41,9 +42,11 @@
       const href = item.kind === "session"
         ? `/photographers/${encodeURIComponent(item.photographerSlug || "ibrahim-matar")}/sessions/${encodeURIComponent(item.slug)}/`
         : `/listing/${encodeURIComponent(item.slug)}/`;
-      const imageCount = item.kind === "session" ? `<span class="card-photo-count">${new Intl.NumberFormat("ar-EG").format(item.imageCount || item.images?.length || 0)} صورة</span>` : "";
-      const more = item.kind === "session" ? "عرض الجلسة" : "التفاصيل";
-      return `<article class="listing-card${item.kind === "session" ? " session-listing-card" : ""}"><a class="card-media" href="${href}" aria-label="عرض ${item.kind === "session" ? "الجلسة" : "تفاصيل"} ${esc(item.title)}">${imageHtml}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${href}">${esc(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${esc(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}${imageCount}</div><a class="card-more" href="${href}">${more} <span aria-hidden="true">↗</span></a></div></article>`;
+      if (item.kind === "session") {
+        const count = new Intl.NumberFormat("ar-EG").format(item.imageCount || item.images?.length || 0);
+        return `<article class="listing-card session-listing-card"><a class="session-listing-visual" href="${href}" aria-label="استكشف ${esc(displayTitle)}">${imageHtml}<span class="session-listing-count">${count} صورة</span><span class="session-listing-title">${esc(displayTitle)}</span><span class="session-listing-arrow" aria-hidden="true">↗</span></a></article>`;
+      }
+      return `<article class="listing-card"><a class="card-media" href="${href}" aria-label="عرض تفاصيل ${esc(item.title)}">${imageHtml}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${href}">${esc(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${esc(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}</div><a class="card-more" href="${href}">التفاصيل <span aria-hidden="true">↗</span></a></div></article>`;
     }
 
     function update() {

@@ -530,15 +530,7 @@
         "whatsappPhone": "201069216204",
         "placeName": "فلامنجو لوكيشن",
         "locationArea": "المظلات، شبرا، القاهرة",
-        "locationStatus": "verified",
-        "locationNote": "رابط خرائط Google المرفق بالموقع يحل إلى نتيجة تحمل اسم فلامنجو لوكيشن والعنوان التفصيلي في المظلات. أكّد مدخل المكان قبل الزيارة.",
-        "mapEmbedUrl": "https://www.google.com/maps?output=embed&q=%D9%81%D9%84%D8%A7%D9%85%D9%86%D8%AC%D9%88%20%D9%84%D9%88%D9%83%D9%8A%D8%B4%D9%86%2C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B3%D8%B9%D8%AF%20%D8%B3%D9%84%D9%8A%D9%85%20%D8%A7%D9%85%D8%A7%D9%85%20%D9%86%D8%A7%D8%AF%D9%89%20%D8%A7%D8%B3%D9%83%D9%88%20%D8%A7%D9%84%D9%85%D8%B8%D9%84%D8%A7%D8%AA%20%D8%B4%D8%A8%D8%B1%D8%A7&ftid=0x145841c523e0dbfd:0x211486d5e957b3a3",
-        "locationSources": [
-          {
-            "label": "رابط خرائط المكان",
-            "url": "https://maps.app.goo.gl/PerMudyqvQ7AgNiNA?g_st=ic"
-          }
-        ]
+        "mapEmbedUrl": "https://www.google.com/maps?output=embed&q=%D9%81%D9%84%D8%A7%D9%85%D9%86%D8%AC%D9%88%20%D9%84%D9%88%D9%83%D9%8A%D8%B4%D9%86%2C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B3%D8%B9%D8%AF%20%D8%B3%D9%84%D9%8A%D9%85%20%D8%A7%D9%85%D8%A7%D9%85%20%D9%86%D8%A7%D8%AF%D9%89%20%D8%A7%D8%B3%D9%83%D9%88%20%D8%A7%D9%84%D9%85%D8%B8%D9%84%D8%A7%D8%AA%20%D8%B4%D8%A8%D8%B1%D8%A7&ftid=0x145841c523e0dbfd:0x211486d5e957b3a3"
       },
       {
         "slug": "villa-rihana",
@@ -553,18 +545,6 @@
         "district": "المريوطية، الهرم",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=Villa+Rihana%2C+Saqqara+Tourist+Road%2C+Mariouteya%2C+Giza%2C+Egypt",
         "mapEmbedUrl": "https://www.google.com/maps?q=Villa+Rihana%2C+Saqqara+Tourist+Road%2C+Mariouteya%2C+Giza%2C+Egypt&z=15&output=embed",
-        "locationStatus": "verified",
-        "locationNote": "تتفق مصادر المكان على هذا العنوان. رابط الخريطة بحث بالاسم والعنوان، وليس دبوسًا بإحداثيات منشورة؛ أكّد بوابة الدخول مع المكان قبل الحجز.",
-        "locationSources": [
-          {
-            "label": "صفحة فيلا ريحانة",
-            "url": "https://www.facebook.com/VillaRihanaa/"
-          },
-          {
-            "label": "دليل القاعات",
-            "url": "https://www.qa3at.com/en/eg/store/villa-rihana-mariouteya"
-          }
-        ],
         "cover": "/images/sessions/villa-rihana/10.webp",
         "images": [
           {
@@ -1018,18 +998,6 @@
         "district": "الماظة، النزهة",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9%20%D9%84%D9%88%D8%B1%D8%A7%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%D8%B1%D9%88%D9%83%D9%8A%D8%AA%20%D8%A7%D9%84%D9%85%D8%A7%D8%B8%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
         "mapEmbedUrl": "https://www.google.com/maps?q=%D9%82%D8%A7%D8%B9%D8%A9+%D9%84%D9%88%D8%B1%D8%A7+%D8%AD%D8%AF%D9%8A%D9%82%D8%A9+%D8%B1%D9%88%D9%83%D9%8A%D8%AA+%D8%A7%D9%84%D9%85%D8%A7%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&z=15&output=embed",
-        "locationStatus": "area_only",
-        "locationNote": "تتفق مصادر المكان على القاعة والعنوان داخل حديقة روكيت، لكن نتائج الخرائط لا تثبت دبوسًا موحدًا لمبنى القاعة؛ اعتمد الخريطة للوصول إلى الحديقة وأكّد المدخل مع القاعة.",
-        "locationSources": [
-          {
-            "label": "صفحة القاعة",
-            "url": "https://www.facebook.com/venus.hall0/"
-          },
-          {
-            "label": "دليل قاعات القاهرة",
-            "url": "https://eg.wedding/listing/cairo,nozha/wedding-venues/%D9%82%D8%A7%D8%B9%D8%A9-%D9%84%D9%88%D8%B1%D8%A7-%D8%AD%D8%AF%D9%8A%D9%82%D8%A9-%D8%B1%D9%88%D9%83%D9%8A%D8%AA/"
-          }
-        ],
         "cover": "/images/sessions/lora-hall/06.webp",
         "images": [
           {
@@ -1387,18 +1355,6 @@
         "district": "مدينة نصر، الجبل الأخضر",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=Arab+Contractors+Club%2C+Nasr+City%2C+Cairo",
         "mapEmbedUrl": "https://www.google.com/maps?q=Arab+Contractors+Club%2C+Nasr+City%2C+Cairo&z=15&output=embed",
-        "locationStatus": "area_only",
-        "locationNote": "الخريطة تشير إلى نادي المقاولون العرب المضيف في مدينة نصر، لا إلى دبوس مستقل للقاعة داخل النادي. أكّد بوابة الدخول وموقع القاعة قبل الزيارة.",
-        "locationSources": [
-          {
-            "label": "صفحة قاعة بانوراما",
-            "url": "https://www.facebook.com/panoramawelyasmen/"
-          },
-          {
-            "label": "الموقع الرسمي لنادي المقاولون العرب",
-            "url": "https://www.arabcontclub.com/Halls.aspx"
-          }
-        ],
         "cover": "/images/sessions/panorama-contractors-club/10.webp",
         "images": [
           {
@@ -1756,18 +1712,6 @@
         "district": "",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=Plaza+Location+Egypt",
         "mapEmbedUrl": "https://www.google.com/maps?q=Plaza+Location+Egypt&z=15&output=embed",
-        "locationStatus": "ambiguous",
-        "locationNote": "الخريطة تعرض نتائج بحث بالاسم فقط؛ لم نربط جلسة إبراهيم مطر بدبوس أو بمدينة محددة، لأن الاسم مستخدم لأكثر من موقع. يلزم تأكيد الفرع من المصور قبل الحجز أو التوجّه.",
-        "locationSources": [
-          {
-            "label": "نتيجة دليل أماكن التصوير",
-            "url": "https://mkaneg.com/product/%D8%A8%D9%84%D8%A7%D8%B2%D8%A7-%D9%84%D9%88%D9%83%D9%8A%D8%B4%D9%86-plaza-location/"
-          },
-          {
-            "label": "صفحة بلازا لوكيشن",
-            "url": "https://www.facebook.com/Plazalocation/"
-          }
-        ],
         "cover": "/images/sessions/plaza-location/05.webp",
         "images": [
           {
@@ -2125,18 +2069,6 @@
         "district": "المظلات، شبرا",
         "locationUrl": "https://maps.app.goo.gl/3jua6dK99YoRPgqy5",
         "mapEmbedUrl": "https://www.google.com/maps?q=Session+View+El+Qasr%2C+Shoubra%2C+Cairo&z=15&output=embed",
-        "locationStatus": "area_only",
-        "locationNote": "مصادر المكان تذكر شارع سعد سليم داخل نادي اسكو، لكن دبوس خرائط Google المرتبط يعرض عنوانًا مختلفًا في منية السراج/الساحل؛ تعرض الخريطة بحثًا عن الاسم والمنطقة لا نقطة مؤكدة. أكّد الموقع مع المصور قبل الزيارة.",
-        "locationSources": [
-          {
-            "label": "منشور المكان",
-            "url": "https://www.instagram.com/p/C1Z1XokMxBI/"
-          },
-          {
-            "label": "دليل جلسات التصوير",
-            "url": "https://mkaneg.com/product/%D8%B3%D9%8A%D8%B4%D9%86-%D9%81%D9%8A%D9%88-%D8%A7%D9%84%D9%82%D8%B5%D8%B1-session-view-el-qasr/"
-          }
-        ],
         "cover": "/images/sessions/palace-location-shoubra/05.webp",
         "images": [
           {
@@ -2446,18 +2378,6 @@
         "district": "أبو رواش، كرداسة",
         "locationUrl": "https://www.google.com/maps/place/%D9%84%D9%88%D9%83%D9%8A%D8%B4%D9%86+%D8%A7%D9%84%D9%81%D9%8A%D9%84%D8%A7+(%D8%B3%D9%84%D9%8A%D9%85+%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A)/@30.0598013,31.0972785,17z/",
         "mapEmbedUrl": "https://www.google.com/maps?q=30.0598013,31.0972785&z=16&output=embed",
-        "locationStatus": "verified",
-        "locationNote": "الدبوس يطابق منشأة «لوكيشن الفيلا (سليم الروبي)» في أبو رواش/كرداسة، بينما اسم مجلد الجلسة يذكر الهرم. تحقّق من المصور أن هذه هي الفيلا المقصودة قبل الحجز.",
-        "locationSources": [
-          {
-            "label": "دبوس Google Maps للمنشأة",
-            "url": "https://maps.app.goo.gl/feoZbN2azL1jwMVF7"
-          },
-          {
-            "label": "دليل لوكيشن الفيلا",
-            "url": "https://mkaneg.com/product/%D9%84%D9%88%D9%83%D9%8A%D8%B4%D9%86-%D8%A7%D9%84%D9%81%D9%8A%D9%84%D8%A7-location-villa/"
-          }
-        ],
         "cover": "/images/sessions/villa-location-haram/14.webp",
         "images": [
           {
@@ -3057,18 +2977,6 @@
         "district": "مدينتي، القاهرة الجديدة",
         "locationUrl": "https://maps.google.com/maps/search/madinaty/data=!4m2!3m1!1s0x14581e0197d20347:0x77e815673cfde03b",
         "mapEmbedUrl": "https://www.google.com/maps?q=Madinaty%2C+New+Cairo%2C+Cairo%2C+Egypt&z=15&output=embed",
-        "locationStatus": "area_only",
-        "locationNote": "تم التحقق من المدينة فقط، لا من نقطة التصوير داخلها. الخريطة تعرض مدينتي عمومًا، وليست عنوان الجلسة أو نقطة التقاء مؤكدة؛ اطلب موقع التصوير من المصور.",
-        "locationSources": [
-          {
-            "label": "الموقع الرسمي لمدينتي",
-            "url": "https://talaatmoustafa.com/communities/madinaty-new-cairo/"
-          },
-          {
-            "label": "بحث مدينتي على Google Maps",
-            "url": "https://maps.google.com/maps/search/madinaty/data=!4m2!3m1!1s0x14581e0197d20347:0x77e815673cfde03b"
-          }
-        ],
         "cover": "/images/sessions/madinaty-cairo/13.webp",
         "images": [
           {
@@ -3366,18 +3274,6 @@
         "district": "المعادي",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=29.965615%2C31.239607",
         "mapEmbedUrl": "https://www.google.com/maps?q=29.965615,31.239607&z=16&output=embed",
-        "locationStatus": "verified",
-        "locationNote": "إحداثيات الخريطة منشورة ضمن بيانات دليل المكان، والعنوان يذكر كورنيش المعادي أمام المجمع الطبي للقوات المسلحة. تأكد من بوابة الدخول ومواعيد التصوير مع إدارة الجزيرة.",
-        "locationSources": [
-          {
-            "label": "دليل جزيرة المعادي",
-            "url": "https://yellowpages.com.eg/ar/profile/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%89/382931"
-          },
-          {
-            "label": "دليل جلسات التصوير",
-            "url": "https://mkaneg.com/product/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A-maadi-island/"
-          }
-        ],
         "cover": "/images/sessions/maadi-island/01.webp",
         "images": [
           {
@@ -3605,18 +3501,6 @@
         "district": "سقيل، أوسيم",
         "locationUrl": "https://maps.google.com/maps?q=30.13133430480957%2C31.176921844482422&z=17&hl=en",
         "mapEmbedUrl": "https://www.google.com/maps?q=30.13133430480957,31.176921844482422&z=16&output=embed",
-        "locationStatus": "verified",
-        "locationNote": "الإحداثيات هي موضع Google Maps المرتبط بحساب فيلا الوزير للأفراح في أوسيم. لا يوجد عنوان شارع؛ أكّد مدخل المكان ومواعيد الزيارة مع إدارة الفيلا.",
-        "locationSources": [
-          {
-            "label": "حساب فيلا الوزير",
-            "url": "https://www.instagram.com/villa_el__wazzer/?hl=en"
-          },
-          {
-            "label": "موضع الخريطة المرتبط بالفيلا",
-            "url": "https://maps.google.com/maps?q=30.13133430480957%2C31.176921844482422&z=17&hl=en"
-          }
-        ],
         "cover": "/images/sessions/villa-wazir/28.webp",
         "images": [
           {

@@ -1,0 +1,78 @@
+.session-listing-card{
+  overflow:hidden;
+  border:0;
+  background:var(--green-deep);
+}
+.session-listing-visual{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--green-deep);
+  color:#fff;
+}
+.session-listing-visual>img,
+.session-listing-visual>.card-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.session-listing-visual>img{
+  display:block;
+  object-fit:cover;
+  transition:transform .35s;
+}
+.session-listing-visual>.card-art{
+  display:grid;
+  place-items:center;
+}
+.session-listing-visual::after{
+  position:absolute;
+  inset:40% 0 0;
+  background:linear-gradient(180deg,transparent,rgba(20,35,27,.84));
+  content:"";
+  pointer-events:none;
+}
+.session-listing-card:hover .session-listing-visual>img{
+  transform:scale(1.035);
+}
+.session-listing-title{
+  position:absolute;
+  z-index:1;
+  inset-inline:18px;
+  bottom:17px;
+  color:#fff;
+  font-size:clamp(17px,2vw,22px);
+  font-weight:700;
+  line-height:1.45;
+}
+.session-listing-count{
+  position:absolute;
+  z-index:1;
+  top:13px;
+  inset-inline-start:13px;
+  padding:5px 10px;
+  background:rgba(248,245,238,.94);
+  color:var(--green-deep);
+  font-size:11px;
+  font-weight:700;
+}
+.session-listing-arrow{
+  position:absolute;
+  z-index:1;
+  top:13px;
+  inset-inline-end:13px;
+  display:grid;
+  width:34px;
+  height:34px;
+  place-items:center;
+  background:rgba(32,61,49,.76);
+  color:#fff;
+  font-size:16px;
+}
+.session-listing-visual:focus-visible{
+  outline:3px solid #d9b978;
+  outline-offset:-3px;
+}
