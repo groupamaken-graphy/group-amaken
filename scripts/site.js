@@ -61,7 +61,7 @@ export function renderSearch() {
     <form class="filters" role="search" onsubmit="return false">
       <label class="filter-field filter-query"><span>كلمة مفتاحية</span><input id="filter-query" type="search" placeholder="اسم المكان أو الخدمة" autocomplete="off"></label>
       <label class="filter-field"><span>المنطقة</span><select id="filter-area"><option value="">كل المناطق</option></select></label>
-      <label class="filter-field"><span>نوع الخدمة</span><select id="filter-kind"><option value="">كل الأنواع</option><option value="place">أماكن تصوير</option><option value="photographer">مصورون</option><option value="service">خدمات تصوير</option></select></label>
+      <label class="filter-field"><span>نوع الإدراج</span><select id="filter-kind"><option value="">كل الأنواع</option><option value="place">أماكن تصوير</option><option value="photographer">مصورون</option><option value="session">جلسات تصوير</option><option value="service">خدمات تصوير</option></select></label>
       <label class="filter-field"><span>من سعر <small>(اختياري)</small></span><input id="filter-price-min" inputmode="decimal" type="number" min="0" step="any" placeholder="دون حد أدنى"></label>
       <label class="filter-field"><span>إلى سعر <small>(اختياري)</small></span><input id="filter-price-max" inputmode="decimal" type="number" min="0" step="any" placeholder="دون حد أعلى"></label>
       <label class="offer-toggle"><input id="filter-offers" type="checkbox"><span class="checkmark" aria-hidden="true"></span><span>عروض فقط</span></label>
@@ -69,17 +69,36 @@ export function renderSearch() {
   </section>`;
 }
 
+function sessionEntries(listings = []) {
+  return listings.flatMap((photographer) => (Array.isArray(photographer.sessions) ? photographer.sessions : []).map((session) => ({
+    ...session,
+    kind: "session",
+    kindLabel: session.kindLabel || "جلسة تصوير",
+    city: session.city ?? photographer.city,
+    district: session.district ?? photographer.district,
+    photographerSlug: photographer.slug,
+    photographerName: photographer.title,
+    imageCount: Array.isArray(session.images) ? session.images.length : 0
+  })));
+}
+
 function renderCard(item) {
   const location = [item.district, item.city].filter(Boolean).map(escapeHtml).join("، ");
-  const image = Array.isArray(item.images) && item.images.find((entry) => entry?.permissionGranted === true && entry.src && (/^\/(?!\/)/.test(entry.src) || /^https?:\/\//i.test(entry.src)));
+  const image = item.kind === "session"
+    ? (item.images || []).find((entry) => entry?.permissionGranted === true && entry.src === item.cover) || item.images?.find((entry) => entry?.permissionGranted === true)
+    : Array.isArray(item.images) && item.images.find((entry) => entry?.permissionGranted === true && entry.src && (/^\/(?!\/)/.test(entry.src) || /^https?:\/\//i.test(entry.src)));
   const media = image ? `<img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt || item.title)}" loading="lazy">` : `<span class="card-art" aria-hidden="true"><span>أ.</span></span>`;
   const from = Number.isFinite(item.priceFrom) && item.priceFrom >= 0 ? new Intl.NumberFormat("ar").format(item.priceFrom) : "";
   const to = Number.isFinite(item.priceTo) && item.priceTo >= item.priceFrom ? new Intl.NumberFormat("ar").format(item.priceTo) : "";
   const price = from ? `<span class="card-price">${to && to !== from ? `من ${from} إلى ${to}` : `يبدأ من ${from}`}${item.currency ? ` ${escapeHtml(item.currency)}` : ""}</span>` : "";
   const offer = item.offer && item.offerText ? `<span class="card-offer">${escapeHtml(item.offerText)}</span>` : "";
-  const kind = escapeHtml(item.kindLabel || ({ place: "مكان تصوير", photographer: "مصور", service: "خدمة تصوير" }[item.kind] || "إدراج موثّق"));
-  const detail = `/listing/${encodeURIComponent(item.slug)}/`;
-  return `<article class="listing-card"><a class="card-media" href="${detail}" aria-label="عرض تفاصيل ${escapeHtml(item.title)}">${media}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${detail}">${escapeHtml(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${escapeHtml(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}</div><a class="card-more" href="${detail}">التفاصيل <span aria-hidden="true">↗</span></a></div></article>`;
+  const kind = escapeHtml(item.kindLabel || ({ place: "مكان تصوير", photographer: "مصور", service: "خدمة تصوير", session: "جلسة تصوير" }[item.kind] || "إدراج موثّق"));
+  const detail = item.kind === "session"
+    ? `/photographers/${encodeURIComponent(item.photographerSlug || "ibrahim-matar")}/sessions/${encodeURIComponent(item.slug)}/`
+    : `/listing/${encodeURIComponent(item.slug)}/`;
+  const imageCount = item.kind === "session" ? `<span class="card-photo-count">${new Intl.NumberFormat("ar-EG").format(item.images?.length || 0)} صورة</span>` : "";
+  const more = item.kind === "session" ? "عرض الجلسة" : "التفاصيل";
+  return `<article class="listing-card${item.kind === "session" ? " session-listing-card" : ""}"><a class="card-media" href="${detail}" aria-label="عرض ${item.kind === "session" ? "الجلسة" : "تفاصيل"} ${escapeHtml(item.title)}">${media}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${detail}">${escapeHtml(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${escapeHtml(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}${imageCount}</div><a class="card-more" href="${detail}">${more} <span aria-hidden="true">↗</span></a></div></article>`;
 }
 
 function emptyState(listings) {
@@ -87,7 +106,7 @@ function emptyState(listings) {
 }
 
 function collectionPage({ title, intro, kind, active, pageKey, eyebrow, listings = [] }) {
-  const initialListings = kind ? listings.filter((item) => item.kind === kind) : listings;
+  const initialListings = kind ? listings.filter((item) => item.kind === kind) : [...listings, ...sessionEntries(listings)];
   return `<main id="main-content" class="page-shell collection-page" data-page="${pageKey}" data-kind="${kind || ""}">
     <section class="page-intro"><a class="back-link" href="/">الرئيسية <span aria-hidden="true">/</span> ${title}</a><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p>${intro}</p></section>
     ${renderSearch()}
@@ -96,10 +115,11 @@ function collectionPage({ title, intro, kind, active, pageKey, eyebrow, listings
 }
 
 function homePage(listings = []) {
+  const homeListings = [...listings, ...sessionEntries(listings)];
   return `<main id="main-content" data-page="home" data-kind="">
     <section class="hero"><div class="hero-image" role="img" aria-label="مشهد ملهم لاكتشاف مكان التصوير القادم"></div><div class="hero-overlay"></div><div class="hero-content page-shell"><span class="hero-kicker"><span class="kicker-line"></span> لقطة تبدأ من مكان</span><h1>المكان المناسب<br>يغيّر <em>كلّ الصورة.</em></h1><p>دليلك لاكتشاف أماكن التصوير والمصورين والخدمات الإبداعية، في مساحة عربية واحدة.</p><a href="/explore/" class="button button-light">ابدأ الاستكشاف <span aria-hidden="true">←</span></a><span class="hero-index" aria-hidden="true">01 <i></i> 04</span></div><div class="hero-caption">كل فكرة لها مكانها</div></section>
     <section class="page-shell home-discovery">${renderSearch()}</section>
-    <section class="page-shell home-results results-section" aria-live="polite"><div class="results-heading"><div><span class="eyebrow">دليل موثوق، خطوة بخطوة</span><h2>إدراجات الدليل</h2></div><span class="result-count" id="result-count">${new Intl.NumberFormat("ar").format(listings.length)} ${listings.length === 1 ? "إدراج" : "إدراجات"}</span></div><div class="listing-grid" id="listing-grid">${listings.map(renderCard).join("")}</div>${emptyState(listings)}</section>
+    <section class="page-shell home-results results-section" aria-live="polite"><div class="results-heading"><div><span class="eyebrow">دليل موثوق، خطوة بخطوة</span><h2>إدراجات وجلسات تصوير</h2></div><span class="result-count" id="result-count">${new Intl.NumberFormat("ar").format(homeListings.length)} ${homeListings.length === 1 ? "إدراج" : "إدراجات"}</span></div><div class="listing-grid" id="listing-grid">${homeListings.map(renderCard).join("")}</div>${emptyState(homeListings)}</section>
     <section class="page-shell category-section"><div class="section-heading"><div><span class="eyebrow">مسارات الدليل</span><h2>من أول فكرة،<br><em>إلى آخر تفصيلة.</em></h2></div><p>ابدأ من نوع المكان أو الشخص الذي تبحث عنه. ستجد الإدراجات المنشورة فقط بعد مراجعتها.</p></div>
       <div class="category-list"><a class="category-card category-place" href="/places/"><span class="category-number">01</span><span class="category-icon" aria-hidden="true">⌂</span><h3>أماكن التصوير</h3><p>استوديوهات، مساحات، ومواقع تصوير.</p><span class="category-arrow" aria-hidden="true">↗</span></a><a class="category-card category-people" href="/photographers/"><span class="category-number">02</span><span class="category-icon" aria-hidden="true">◎</span><h3>المصورون</h3><p>مواهب تلتقط المشهد من زاويتها.</p><span class="category-arrow" aria-hidden="true">↗</span></a><a class="category-card category-services" href="/services/"><span class="category-number">03</span><span class="category-icon" aria-hidden="true">✳</span><h3>خدمات التصوير</h3><p>تفاصيل تُكمل تجربة التصوير.</p><span class="category-arrow" aria-hidden="true">↗</span></a></div>
     </section>
@@ -108,7 +128,7 @@ function homePage(listings = []) {
 }
 
 function policyPage() {
-  return `<main id="main-content" class="page-shell policy-page" data-page="policy"><section class="page-intro"><a class="back-link" href="/">الرئيسية <span aria-hidden="true">/</span> عن الدليل</a><span class="eyebrow">وضوح واحترام</span><h1>المعلومة بإذنها.</h1><p>دليل أماكن التصوير ينمو بالمحتوى الموثوق، وباحترام أصحاب الصور والخدمات.</p></section><div class="policy-layout"><aside class="policy-aside"><span class="policy-aside-mark" aria-hidden="true">أ.</span><p>معاييرنا بسيطة: دقة المعلومة، وضوح المصدر، وموافقة صاحب المحتوى.</p></aside><div class="policy-content"><article class="policy-step"><span>01</span><div><h2>مراجعة قبل النشر</h2><p>تُراجع تفاصيل كل مكان أو خدمة قبل إضافتها إلى الدليل. لا ننشئ عروضًا أو أسعارًا أو عناوين من عندنا، ولا نعرض بيانات لم تُتحقق منها.</p></div></article><article class="policy-step"><span>02</span><div><h2>الصور وحقوق أصحابها</h2><p>لا نعيد نشر صور الأعضاء أو مقدمي الخدمات على موقع عام قبل الحصول على إذن واضح باستخدامها. وجود الصورة في منشور عام لا يعني تلقائيًا السماح بإعادة استخدامها.</p></div></article><article class="policy-step"><span>03</span><div><h2>المصدر والرابط الأصلي</h2><p>يُرفق مصدر المعلومات ورابطه الأصلي مع الإدراج حين يتوفر، حتى يمكن الرجوع إلى سياق المعلومة وصاحبها.</p></div></article><article class="policy-step"><span>04</span><div><h2>ماذا يظهر في الدليل؟</h2><p>صفحة الإدراج تعرض التفاصيل المعتمدة المتاحة فقط: الوصف والمنطقة والأسعار أو العروض ووسيلة التواصل والصور المصرح بها. الحقول غير المتوفرة لا تُستبدل بتخمين.</p></div></article><div class="policy-note"><span aria-hidden="true">✳</span><p>لا توجد إدراجات منشورة في الدليل حاليًا. ستظهر التفاصيل عندما تُراجع ويُسمح باستخدامها.</p></div></div></div></main>`;
+  return `<main id="main-content" class="page-shell policy-page" data-page="policy"><section class="page-intro"><a class="back-link" href="/">الرئيسية <span aria-hidden="true">/</span> عن الدليل</a><span class="eyebrow">وضوح واحترام</span><h1>المعلومة بإذنها.</h1><p>دليل أماكن التصوير ينمو بالمحتوى الموثوق، وباحترام أصحاب الصور والخدمات.</p></section><div class="policy-layout"><aside class="policy-aside"><span class="policy-aside-mark" aria-hidden="true">أ.</span><p>معاييرنا بسيطة: دقة المعلومة، وضوح المصدر، وموافقة صاحب المحتوى.</p></aside><div class="policy-content"><article class="policy-step"><span>01</span><div><h2>مراجعة قبل النشر</h2><p>تُراجع تفاصيل كل مكان أو خدمة قبل إضافتها إلى الدليل. لا ننشئ عروضًا أو أسعارًا أو عناوين من عندنا، ولا نعرض بيانات لم تُتحقق منها.</p></div></article><article class="policy-step"><span>02</span><div><h2>الصور وحقوق أصحابها</h2><p>لا نعيد نشر صور الأعضاء أو مقدمي الخدمات على موقع عام قبل الحصول على إذن واضح باستخدامها. وجود الصورة في منشور عام لا يعني تلقائيًا السماح بإعادة استخدامها.</p></div></article><article class="policy-step"><span>03</span><div><h2>المصدر والرابط الأصلي</h2><p>يُرفق مصدر المعلومات ورابطه الأصلي مع الإدراج حين يتوفر، حتى يمكن الرجوع إلى سياق المعلومة وصاحبها.</p></div></article><article class="policy-step"><span>04</span><div><h2>ماذا يظهر في الدليل؟</h2><p>صفحة الإدراج تعرض التفاصيل المعتمدة المتاحة فقط: الوصف والمنطقة والأسعار أو العروض ووسيلة التواصل والصور المصرح بها. الحقول غير المتوفرة لا تُستبدل بتخمين.</p></div></article><div class="policy-note"><span aria-hidden="true">✳</span><p>تُضاف الجلسات والصور بعد مراجعة بياناتها ومصدرها، وتُحدَّد بدقة الخريطة عندما يتأكد عنوان المكان.</p></div></div></div></main>`;
 }
 
 function detailPage(listing) {
@@ -174,24 +194,37 @@ function sessionPage(session) {
   const gallery = images.filter((image) => image !== cover);
   const photographerName = escapeHtml(session.photographerName || "المصور");
   const photographerPath = `/listing/${encodeURIComponent(session.photographerSlug || "")}/`;
+  const locationName = session.placeName || session.locationArea || "موقع التصوير";
+  const locationText = session.address || session.locationArea || "العنوان التفصيلي غير متاح بعد.";
   const mapUrl = safeHref(session.locationUrl || "");
+  const mapEmbedUrl = safeHref(session.mapEmbedUrl || "");
+  const verified = session.locationStatus === "verified";
+  const statusText = verified ? "تم التحقق من الموقع" : session.locationStatus === "area_only" ? "الخريطة للمنطقة العامة" : session.locationStatus === "ambiguous" ? "اسم المكان ملتبس" : "الموقع يحتاج تأكيدًا";
+  const locationNote = session.locationNote || (verified ? "راجع تفاصيل المكان قبل تأكيد الحجز." : "الخريطة تقريبية؛ يُرجى تأكيد عنوان المكان بدقة مع المصور قبل الحجز.");
+  const locationSources = (Array.isArray(session.locationSources) ? session.locationSources : []).map((item) => {
+    const href = safeHref(item?.url || "");
+    if (href === "#" || !/^https?:\/\//i.test(href)) return "";
+    return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label || "مصدر بيانات المكان")} <span aria-hidden="true">↗</span></a>`;
+  }).filter(Boolean).join("");
+  const locationSourcesMarkup = locationSources ? `<div class="session-location-sources"><span>مصادر بيانات المكان</span><div>${locationSources}</div></div>` : "";
   const photoMarkup = gallery.map((image, index) => {
     const width = Number.isInteger(image.width) && image.width > 0 ? ` width="${image.width}"` : "";
     const height = Number.isInteger(image.height) && image.height > 0 ? ` height="${image.height}"` : "";
     const alt = image.alt || `لقطة ${index + 2} من ${session.title}`;
     return `<button class="session-gallery-item" type="button" data-lightbox-src="${escapeHtml(image.src)}" data-lightbox-alt="${escapeHtml(alt)}" aria-label="تكبير ${escapeHtml(alt)}"><img src="${escapeHtml(image.src)}" alt="${escapeHtml(alt)}"${width}${height} loading="lazy" decoding="async"><span aria-hidden="true">تكبير الصورة</span></button>`;
   }).join("");
-  const map = mapUrl !== "#" ? `<a class="session-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">افتح الموقع على الخريطة <span aria-hidden="true">↗</span></a>` : "";
+  const mapFrame = mapEmbedUrl !== "#" ? `<iframe title="خريطة Google لـ ${escapeHtml(locationName)}" src="${escapeHtml(mapEmbedUrl)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>` : `<div class="session-map-unavailable">خريطة الموقع غير متاحة حاليًا</div>`;
+  const map = mapUrl !== "#" ? `<a class="session-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">افتح الموقع على خرائط Google <span aria-hidden="true">↗</span></a>` : "";
   const sourceUrl = safeHref(session.sourceUrl || "");
   const source = sourceUrl !== "#" ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">مصدر صور الجلسة <span aria-hidden="true">↗</span></a>` : "";
   return `<main id="main-content" class="page-shell session-page" data-page="session">
     <nav class="session-breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/photographers/">المصورون</a><span aria-hidden="true">/</span><a href="${photographerPath}">${photographerName}</a><span aria-hidden="true">/</span><span>${escapeHtml(session.title)}</span></nav>
     <section class="session-hero" aria-labelledby="session-title">
       <figure class="session-hero-image">${cover ? `<img src="${escapeHtml(cover.src)}" alt="${escapeHtml(cover.alt || session.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" fetchpriority="high" decoding="async">` : ""}</figure>
-      <div class="session-hero-copy"><span class="eyebrow">${escapeHtml(session.kindLabel || "جلسة تصوير")}</span><h1 id="session-title">${escapeHtml(session.title)}</h1><p>${escapeHtml(session.description || "جلسة تصوير من أعمال المصور.")}</p><div class="session-hero-facts"><div><span>المصور</span><a href="${photographerPath}">${photographerName}</a></div><div><span>الموقع</span><strong>فلامنجو لوكيشن، شبرا</strong></div><div><span>صور الجلسة</span><strong>${new Intl.NumberFormat("ar-EG").format(images.length)} صورة</strong></div></div><a class="button button-dark session-hero-booking" href="#booking">حجز موعد 📅</a></div>
+      <div class="session-hero-copy"><span class="eyebrow">${escapeHtml(session.kindLabel || "جلسة تصوير")}</span><h1 id="session-title">${escapeHtml(session.title)}</h1><p>${escapeHtml(session.description || "جلسة تصوير من أعمال المصور.")}</p><div class="session-hero-facts"><div><span>المصور</span><a href="${photographerPath}">${photographerName}</a></div><div><span>الموقع</span><strong>${escapeHtml(locationName)}</strong></div><div><span>صور الجلسة</span><strong>${new Intl.NumberFormat("ar-EG").format(images.length)} صورة</strong></div></div><a class="button button-dark session-hero-booking" href="#booking">حجز موعد 📅</a></div>
     </section>
-    <section class="session-location" aria-labelledby="session-location-title"><div><span class="eyebrow">موقع التصوير</span><h2 id="session-location-title">فلامنجو لوكيشن</h2><p>${escapeHtml(session.address || "")}</p></div>${map}</section>
-    <section class="session-gallery" aria-labelledby="session-gallery-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">تفاصيل من الجلسة</span><h2 id="session-gallery-title">صور جلسة فلامنجو</h2></div><p>اختر أي صورة لعرضها بحجم أكبر.</p></div><div class="session-gallery-grid">${photoMarkup}</div></section>
+    <section class="session-location" aria-labelledby="session-location-title"><div class="session-location-copy"><span class="eyebrow">موقع التصوير</span><h2 id="session-location-title">${escapeHtml(locationName)}</h2><p>${escapeHtml(locationText)}</p><span class="location-status${verified ? " is-verified" : " is-approximate"}">${escapeHtml(statusText)}</span><p class="session-map-note">${escapeHtml(locationNote)}</p>${locationSourcesMarkup}${map}</div><div class="session-location-map">${mapFrame}</div></section>
+    <section class="session-gallery" aria-labelledby="session-gallery-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">تفاصيل من الجلسة</span><h2 id="session-gallery-title">صور ${escapeHtml(session.title)}</h2></div><p>اختر أي صورة لعرضها بحجم أكبر.</p></div><div class="session-gallery-grid">${photoMarkup}</div></section>
     <section class="session-booking" id="booking" aria-labelledby="booking-title"><div class="session-booking-copy"><span class="eyebrow">خطوتك التالية</span><h2 id="booking-title">احجز موعد جلستك</h2><p>اكتب اسمك وتاريخ المناسبة والساعة المناسبة. ستُفتح رسالة جاهزة بتفاصيل هذه الجلسة لإرسالها إلى المصور عبر واتساب.</p><p class="session-booking-note">سيؤكد المصور توافر الموعد بعد استلام طلبك.</p></div><form class="session-booking-form" data-whatsapp-phone="${escapeHtml(session.whatsappPhone || "")}" data-session-name="${escapeHtml(session.title)}" data-session-address="${escapeHtml(session.address || "")}">
       <label for="booking-name">الاسم</label><input id="booking-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك">
       <label for="booking-date">تاريخ المناسبة</label><input id="booking-date" name="date" type="date" required>
@@ -216,5 +249,14 @@ export function pageBody(page, listings = [], listing = null) {
 }
 
 export function clientScriptData(listings) {
-  return `<script type="application/json" id="listings-data">${JSON.stringify(listings).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")}</script>`;
+  const searchListings = listings.map((item) => {
+    const { sessions, ...listing } = item;
+    return { ...listing, images: Array.isArray(item.images) ? item.images.slice(0, 1) : [] };
+  });
+  const searchSessions = sessionEntries(listings).map((session) => {
+    const cover = (session.images || []).find((image) => image.src === session.cover) || session.images?.[0];
+    return { ...session, images: cover ? [cover] : [] };
+  });
+  const searchEntries = [...searchListings, ...searchSessions];
+  return `<script type="application/json" id="listings-data">${JSON.stringify(searchEntries).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")}</script>`;
 }

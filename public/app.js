@@ -16,7 +16,7 @@
     const maxPriceInput = document.getElementById("filter-price-max");
     const offersInput = document.getElementById("filter-offers");
     const fixedKind = page.dataset.kind || "";
-    const kindNames = { place: "مكان تصوير", photographer: "مصور", service: "خدمة تصوير" };
+    const kindNames = { place: "مكان تصوير", photographer: "مصور", service: "خدمة تصوير", session: "جلسة تصوير" };
     const esc = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[character]);
     const parsePrice = (value) => {
       const digits = String(value).replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/[٬,]/g, "").replace("٫", ".");
@@ -29,15 +29,21 @@
 
     function card(item) {
       const location = [item.district, item.city].filter(Boolean).map(esc).join("، ");
-      const image = Array.isArray(item.images) && item.images.find((entry) => entry?.permissionGranted === true && entry.src && (/^\/(?!\/)/.test(entry.src) || /^https?:\/\//i.test(entry.src)));
+      const image = item.kind === "session"
+        ? (item.images || []).find((entry) => entry?.permissionGranted === true && entry.src === item.cover) || item.images?.find((entry) => entry?.permissionGranted === true)
+        : Array.isArray(item.images) && item.images.find((entry) => entry?.permissionGranted === true && entry.src && (/^\/(?!\/)/.test(entry.src) || /^https?:\/\//i.test(entry.src)));
       const imageHtml = image ? `<img src="${esc(image.src)}" alt="${esc(image.alt || item.title)}" loading="lazy">` : `<span class="card-art" aria-hidden="true"><span>أ.</span></span>`;
       const from = Number.isFinite(item.priceFrom) && item.priceFrom >= 0 ? new Intl.NumberFormat("ar").format(item.priceFrom) : "";
       const to = Number.isFinite(item.priceTo) && item.priceTo >= item.priceFrom ? new Intl.NumberFormat("ar").format(item.priceTo) : "";
       const price = from ? `<span class="card-price">${to && to !== from ? `من ${from} إلى ${to}` : `يبدأ من ${from}`}${item.currency ? ` ${esc(item.currency)}` : ""}</span>` : "";
       const offer = item.offer && item.offerText ? `<span class="card-offer">${esc(item.offerText)}</span>` : "";
       const kind = esc(item.kindLabel || kindNames[item.kind] || "إدراج موثّق");
-      const href = `/listing/${encodeURIComponent(item.slug)}/`;
-      return `<article class="listing-card"><a class="card-media" href="${href}" aria-label="عرض تفاصيل ${esc(item.title)}">${imageHtml}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${href}">${esc(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${esc(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}</div><a class="card-more" href="${href}">التفاصيل <span aria-hidden="true">↗</span></a></div></article>`;
+      const href = item.kind === "session"
+        ? `/photographers/${encodeURIComponent(item.photographerSlug || "ibrahim-matar")}/sessions/${encodeURIComponent(item.slug)}/`
+        : `/listing/${encodeURIComponent(item.slug)}/`;
+      const imageCount = item.kind === "session" ? `<span class="card-photo-count">${new Intl.NumberFormat("ar-EG").format(item.imageCount || item.images?.length || 0)} صورة</span>` : "";
+      const more = item.kind === "session" ? "عرض الجلسة" : "التفاصيل";
+      return `<article class="listing-card${item.kind === "session" ? " session-listing-card" : ""}"><a class="card-media" href="${href}" aria-label="عرض ${item.kind === "session" ? "الجلسة" : "تفاصيل"} ${esc(item.title)}">${imageHtml}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${href}">${esc(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${esc(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}${imageCount}</div><a class="card-more" href="${href}">${more} <span aria-hidden="true">↗</span></a></div></article>`;
     }
 
     function update() {
@@ -50,7 +56,7 @@
       const filtered = listings.filter((item) => {
         if (kind && item.kind !== kind) return false;
         if (area && item.district !== area) return false;
-        if (query && ![item.title, item.district, item.city, item.description, item.kindLabel].filter(Boolean).join(" ").toLocaleLowerCase("ar").includes(query)) return false;
+        if (query && ![item.title, item.placeName, item.locationArea, item.address, item.district, item.city, item.description, item.kindLabel].filter(Boolean).join(" ").toLocaleLowerCase("ar").includes(query)) return false;
         if (minPrice !== null || maxPrice !== null) {
           if (!Number.isFinite(item.priceFrom)) return false;
           const itemMin = item.priceFrom;

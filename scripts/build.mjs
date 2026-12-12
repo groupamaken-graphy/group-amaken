@@ -62,6 +62,12 @@ function safeListings(listings) {
       if (!safeSession.images.length) return null;
       if (!safeSession.images.some((image) => image.src === safeSession.cover)) safeSession.cover = safeSession.images[0].src;
       if (!isWebUrl(safeSession.locationUrl)) delete safeSession.locationUrl;
+      if (isWebUrl(safeSession.mapEmbedUrl)) {
+        const mapHost = new URL(safeSession.mapEmbedUrl).hostname;
+        if (!(["maps.google.com", "www.google.com", "google.com"].includes(mapHost) && safeSession.mapEmbedUrl.includes("output=embed"))) delete safeSession.mapEmbedUrl;
+      } else {
+        delete safeSession.mapEmbedUrl;
+      }
       if (!isWebUrl(safeSession.sourceUrl)) delete safeSession.sourceUrl;
       if (!/^\d{8,15}$/.test(String(safeSession.whatsappPhone || ""))) delete safeSession.whatsappPhone;
       return safeSession;

@@ -6,6 +6,7 @@
     { "path": "/photographers/", "title": "المصورون — أماكن" },
     { "path": "/services/", "title": "خدمات التصوير — أماكن" },
     { "path": "/publishing-policy/", "title": "سياسة النشر — أماكن" },
-    { "path": "/listing/:slug", "title": "تفاصيل الإدراج — أماكن" }
+    { "path": "/listing/:slug", "title": "تفاصيل الإدراج — أماكن" },
+    { "path": "/photographers/:photographerSlug/sessions/:sessionSlug", "title": "جلسة تصوير — تفاصيل الجلسة والصور والموقع" }
   ]
 }

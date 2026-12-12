@@ -6,11 +6,11 @@
 
 - `npm run build` أو `node scripts/build.mjs` يولّد الصفحات داخل `dist/`، ولا يحتاج إلى تنزيل حزم.
 - لتشغيل معاينة محلية بعد البناء: `python3 -m http.server 3000 --directory dist`.
-- يستخدم البناء افتراضيًا `https://amaken-session.pages.dev` لإنشاء روابط canonical و`og:url` و`sitemap.xml`. عند ربط نطاق مخصص، استبدل القيمة عبر `SITE_URL=https://example.org npm run build`.
+- يستخدم البناء افتراضيًا `https://group-amaken.pages.dev` لإنشاء روابط canonical و`og:url` و`sitemap.xml`. عند ربط نطاق مخصص، استبدل القيمة عبر `SITE_URL=https://example.org npm run build`.
 
 ## المحتوى
 
-مصدر الإدراجات هو `content/listings.json`، ومبدئيًا هو `[]`. يولّد البناء صفحات التفاصيل للإدراجات ذات `approved: true` فقط مع slug فريد، ونوع معروف، ورابط مصدر أصلي صالح. صور الإدراج لا تظهر إلا إذا كان `permissionGranted: true`، والسعر والعرض لا يظهران إلا إذا وُفّرت قيمتهما في البيانات. لا تستخدم معلومات منشور Facebook المثال أو صوره.
+مصدر الإدراجات هو `content/listings.json`. يولّد البناء صفحات التفاصيل للإدراجات ذات `approved: true` فقط مع slug فريد، ونوع معروف، ورابط مصدر أصلي صالح. صور الإدراج لا تظهر إلا إذا كان `permissionGranted: true`، والسعر والعرض لا يظهران إلا إذا وُفّرت قيمتهما في البيانات. أضف جلسات المصور داخل `sessions[]` تحت إدراج المصور؛ تنشأ صفحة مستقلة لكل جلسة وتظهر بطاقتها في الرئيسية والاستكشاف وصفحة المصور. لا تستخدم معلومات منشور Facebook المثال أو صوره.
 
 صيغة إدراج مقترحة للإضافة بعد التحقق:
 
@@ -32,4 +32,4 @@
 ]
 ```
 
-الحقول الاختيارية للسعر هي `priceFrom`, `priceTo` و`currency`، وللعرض `offer: true` مع `offerText`. الأنواع المقبولة: `place`, `photographer`, `service`. تعاد مزامنة `public/manus-routes.json` مع الصفحات إذا تغيرت المسارات.
+الحقول الاختيارية للسعر هي `priceFrom`, `priceTo` و`currency`، وللعرض `offer: true` مع `offerText`. الأنواع المقبولة للإدراجات الأساسية: `place`, `photographer`, `service`. حدّد `locationStatus` للجلسة بوضوح؛ لا تُعرض الخريطة بوصفها مؤكدة إلا مع عنوان موثوق. روابط الخرائط المضمنة تقتصر على Google Maps. حافظ على مزامنة `public/manus-routes.json` مع مسارات الصفحات عند إضافة أنواع مسارات جديدة.
