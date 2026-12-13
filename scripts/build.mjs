@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { routes, pageBody, renderHeader, renderFooter, clientScriptData } from "./site.js";
+import registeredSessionKeys from "../functions/session-keys.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
@@ -217,10 +218,9 @@ await mkdir(output, { recursive: true });
 const rawListings = JSON.parse(await readFile(path.join(root, "content/listings.json"), "utf8"));
 const listings = safeListings(rawListings);
 const siteUrl = validateSiteUrl(process.env.SITE_URL || "https://group-amaken.pages.dev");
-const registeredSessionKeys = JSON.parse(await readFile(path.join(root, "functions/session-keys.json"), "utf8"));
 const contentSessionKeys = listings.flatMap((photographer) => (photographer.sessions || []).map((session) => `${photographer.slug}/${session.slug}`)).sort();
 if (JSON.stringify([...registeredSessionKeys].sort()) !== JSON.stringify(contentSessionKeys)) {
-  throw new Error("functions/session-keys.json must match every approved session in content/listings.json before building.");
+  throw new Error("functions/session-keys.js must match every approved session in content/listings.json before building.");
 }
 await cp(path.join(root, "public"), output, { recursive: true });
 await rm(path.join(output, "images/hero-amaken.jpg"), { force: true });

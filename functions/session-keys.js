@@ -1,4 +1,4 @@
-[
+const sessionKeys = Object.freeze([
   "ibrahim-matar/flamingo-wedding",
   "ibrahim-matar/villa-rihana",
   "ibrahim-matar/lora-hall",
@@ -9,4 +9,6 @@
   "ibrahim-matar/madinaty",
   "ibrahim-matar/maadi-island",
   "ibrahim-matar/villa-wazir"
-]
+]);
+
+export default sessionKeys;
