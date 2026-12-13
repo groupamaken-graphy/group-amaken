@@ -96,7 +96,12 @@ async function generateResponsiveVariants(listings) {
 
 function safeImages(images) {
   return Array.isArray(images)
-    ? images.filter((image) => image?.permissionGranted === true && typeof image.src === "string" && (/^\/(?!\/)/.test(image.src) || isWebUrl(image.src)))
+    ? images
+      .filter((image) => image?.permissionGranted === true && typeof image.src === "string" && (/^\/(?!\/)/.test(image.src) || isWebUrl(image.src)))
+      .map((image) => {
+        const { source_id, source_name, sourceId, sourceName, ...publicImage } = image;
+        return publicImage;
+      })
     : [];
 }
 
@@ -118,6 +123,7 @@ function safeListings(listings) {
     slugs.add(item.slug);
 
     const clean = { ...item };
+    if (clean.kind === "photographer") delete clean.originalSource;
     if (!Number.isFinite(clean.priceFrom) || clean.priceFrom < 0) delete clean.priceFrom;
     if (!(clean.offer === true && typeof clean.offerText === "string" && clean.offerText.trim())) {
       clean.offer = false;
@@ -138,7 +144,7 @@ function safeListings(listings) {
       } else {
         delete safeSession.mapEmbedUrl;
       }
-      if (!isWebUrl(safeSession.sourceUrl)) delete safeSession.sourceUrl;
+      delete safeSession.sourceUrl;
       if (!/^\d{8,15}$/.test(String(safeSession.whatsappPhone || ""))) delete safeSession.whatsappPhone;
       return safeSession;
     }).filter(Boolean) : [];

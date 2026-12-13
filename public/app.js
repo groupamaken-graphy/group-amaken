@@ -98,13 +98,15 @@
     const maxPriceInput = document.getElementById("filter-price-max");
     const offersInput = document.getElementById("filter-offers");
     const fixedKind = page.dataset.kind || "";
+    const hiddenFromHome = new Set(["golf-session", "ibrahim-matar", "karim-ahmed"]);
+    const searchableListings = page.dataset.page === "home" ? listings.filter((item) => !hiddenFromHome.has(item.slug)) : listings;
     const kindNames = { place: "مكان تصوير", photographer: "مصور", service: "خدمة تصوير", session: "جلسة تصوير" };
     const parsePrice = (value) => {
       const digits = String(value).replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/[٬,]/g, "").replace("٫", ".");
       return digits.trim() ? Number(digits) : null;
     };
 
-    [...new Set(listings.map((item) => item.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar")).forEach((district) => {
+    [...new Set(searchableListings.map((item) => item.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar")).forEach((district) => {
       const option = document.createElement("option"); option.value = district; option.textContent = district; areaSelect?.append(option);
     });
 
@@ -125,7 +127,8 @@
         : `/listing/${encodeURIComponent(item.slug)}/`;
       if (item.kind === "session") {
         const number = new Intl.NumberFormat("ar-EG").format(item.imageCount || item.images?.length || 0);
-        return `<article class="listing-card session-listing-card" data-engagement-key="${esc(item.engagementKey || "")}"><a class="session-listing-visual" href="${href}" aria-label="استكشف ${esc(displayTitle)}">${imageHtml}<span class="session-listing-count">${number} صورة</span><span class="session-listing-title">${esc(displayTitle)}</span><span class="session-listing-arrow" aria-hidden="true">↗</span></a><div class="session-engagement-controls" data-session-key="${esc(item.engagementKey || "")}" aria-label="التفاعل مع الجلسة"><button class="session-engagement-button session-like-button" type="button" data-engagement-action="like" aria-label="إعجاب" aria-pressed="false"><span class="engagement-icon" aria-hidden="true">♡</span><span class="engagement-count" data-count="likes">0</span><span class="sr-only">إعجاب</span></button><button class="session-engagement-button session-share-button" type="button" data-engagement-action="share" aria-label="مشاركة"><span class="engagement-icon" aria-hidden="true">↗</span><span class="engagement-count" data-count="shares">0</span><span class="sr-only">مشاركة</span></button></div></article>`;
+        const controls = page.dataset.page === "home" ? "" : `<div class="session-engagement-controls" data-session-key="${esc(item.engagementKey || "")}" aria-label="التفاعل مع الجلسة"><button class="session-engagement-button session-like-button" type="button" data-engagement-action="like" aria-label="إعجاب" aria-pressed="false"><span class="engagement-icon" aria-hidden="true">♡</span><span class="engagement-count" data-count="likes">0</span><span class="sr-only">إعجاب</span></button><button class="session-engagement-button session-share-button" type="button" data-engagement-action="share" aria-label="مشاركة"><span class="engagement-icon" aria-hidden="true">↗</span><span class="engagement-count" data-count="shares">0</span><span class="sr-only">مشاركة</span></button></div>`;
+        return `<article class="listing-card session-listing-card" data-engagement-key="${esc(item.engagementKey || "")}"><a class="session-listing-visual" href="${href}" aria-label="استكشف ${esc(displayTitle)}">${imageHtml}<span class="session-listing-count">${number} صورة</span><span class="session-listing-title">${esc(displayTitle)}</span><span class="session-listing-arrow" aria-hidden="true">↗</span></a>${controls}</article>`;
       }
       return `<article class="listing-card"><a class="card-media" href="${href}" aria-label="عرض تفاصيل ${esc(item.title)}">${imageHtml}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${href}">${esc(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${esc(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}</div><a class="card-more" href="${href}">التفاصيل <span aria-hidden="true">↗</span></a></div></article>`;
     }
@@ -137,7 +140,7 @@
       const minPrice = parsePrice(minPriceInput?.value || "");
       const maxPrice = parsePrice(maxPriceInput?.value || "");
       const onlyOffers = Boolean(offersInput?.checked);
-      const filtered = listings.filter((item) => {
+      const filtered = searchableListings.filter((item) => {
         if (kind && item.kind !== kind) return false;
         if (area && item.district !== area) return false;
         if (query && ![item.title, item.placeName, item.locationArea, item.address, item.district, item.city, item.description, item.kindLabel].filter(Boolean).join(" ").toLocaleLowerCase("ar").includes(query)) return false;

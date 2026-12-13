@@ -105,7 +105,7 @@ function sessionEntries(listings = []) {
   })));
 }
 
-function renderCard(item, imageVariants = new Map()) {
+function renderCard(item, imageVariants = new Map(), options = {}) {
   const displayTitle = item.kind === "session" ? (item.placeName || item.title) : item.title;
   const location = [item.district, item.city].filter(Boolean).map(escapeHtml).join("، ");
   const image = item.kind === "session"
@@ -123,7 +123,8 @@ function renderCard(item, imageVariants = new Map()) {
   if (item.kind === "session") {
     const count = new Intl.NumberFormat("ar-EG").format(item.imageCount || item.images?.length || 0);
     const key = item.engagementKey || `${item.photographerSlug || "ibrahim-matar"}/${item.slug}`;
-    return `<article class="listing-card session-listing-card" data-engagement-key="${escapeHtml(key)}"><a class="session-listing-visual" href="${detail}" aria-label="استكشف ${escapeHtml(displayTitle)}">${media}<span class="session-listing-count">${count} صورة</span><span class="session-listing-title">${escapeHtml(displayTitle)}</span><span class="session-listing-arrow" aria-hidden="true">↗</span></a>${engagementControls(key)}</article>`;
+    const controls = options.showEngagement === false ? "" : engagementControls(key);
+    return `<article class="listing-card session-listing-card" data-engagement-key="${escapeHtml(key)}"><a class="session-listing-visual" href="${detail}" aria-label="استكشف ${escapeHtml(displayTitle)}">${media}<span class="session-listing-count">${count} صورة</span><span class="session-listing-title">${escapeHtml(displayTitle)}</span><span class="session-listing-arrow" aria-hidden="true">↗</span></a>${controls}</article>`;
   }
   const more = "التفاصيل";
   return `<article class="listing-card"><a class="card-media" href="${detail}" aria-label="عرض تفاصيل ${escapeHtml(item.title)}">${media}<span class="card-category">${kind}</span></a><div class="card-body"><div class="card-title-row"><h3><a href="${detail}">${escapeHtml(item.title)}</a></h3>${location ? `<span class="card-location">⌖ ${location}</span>` : ""}</div><p>${escapeHtml(item.description || "تفاصيل مختصرة للإدراج المعتمد.")}</p><div class="card-meta">${price}${offer}</div><a class="card-more" href="${detail}">${more} <span aria-hidden="true">↗</span></a></div></article>`;
@@ -142,12 +143,14 @@ function collectionPage({ title, intro, kind, active, pageKey, eyebrow, listings
   </main>`;
 }
 
+const homeExcludedSlugs = new Set(["golf-session", "ibrahim-matar", "karim-ahmed"]);
+
 function homePage(listings = [], imageVariants = new Map()) {
-  const homeListings = [...listings, ...sessionEntries(listings)];
+  const homeListings = [...listings.filter((item) => !homeExcludedSlugs.has(item.slug)), ...sessionEntries(listings)];
   return `<main id="main-content" data-page="home" data-kind="">
     <section class="hero"><div class="hero-image" role="img" aria-label="مشهد ملهم لاكتشاف مكان التصوير القادم"></div><div class="hero-overlay"></div><div class="hero-content page-shell"><span class="hero-kicker"><span class="kicker-line"></span> لقطة تبدأ من مكان</span><h1>المكان المناسب<br>يغيّر <em>كلّ الصورة.</em></h1><p>دليلك لاكتشاف أماكن التصوير والمصورين والخدمات الإبداعية، في مساحة عربية واحدة.</p><a href="/explore/" class="button button-light">ابدأ الاستكشاف <span aria-hidden="true">←</span></a><span class="hero-index" aria-hidden="true">01 <i></i> 04</span></div><div class="hero-caption">كل فكرة لها مكانها</div></section>
     <section class="page-shell home-discovery">${renderSearch()}</section>
-    <section class="page-shell home-results results-section" aria-live="polite"><div class="results-heading"><div><span class="eyebrow">دليل موثوق، خطوة بخطوة</span><h2>إدراجات وجلسات تصوير</h2></div><span class="result-count" id="result-count">${new Intl.NumberFormat("ar").format(homeListings.length)} ${homeListings.length === 1 ? "إدراج" : "إدراجات"}</span></div><div class="listing-grid" id="listing-grid">${homeListings.map((item) => renderCard(item, imageVariants)).join("")}</div>${emptyState(homeListings)}</section>
+    <section class="page-shell home-results results-section" aria-live="polite"><div class="results-heading"><div><span class="eyebrow">دليل موثوق، خطوة بخطوة</span><h2>إدراجات وجلسات تصوير</h2></div><span class="result-count" id="result-count">${new Intl.NumberFormat("ar").format(homeListings.length)} ${homeListings.length === 1 ? "إدراج" : "إدراجات"}</span></div><div class="listing-grid" id="listing-grid">${homeListings.map((item) => renderCard(item, imageVariants, { showEngagement: false })).join("")}</div>${emptyState(homeListings)}</section>
     <section class="page-shell category-section"><div class="section-heading"><div><span class="eyebrow">مسارات الدليل</span><h2>من أول فكرة،<br><em>إلى آخر تفصيلة.</em></h2></div><p>ابدأ من نوع المكان أو الشخص الذي تبحث عنه. ستجد الإدراجات المنشورة فقط بعد مراجعتها.</p></div>
       <div class="category-list"><a class="category-card category-place" href="/places/"><span class="category-number">01</span><span class="category-icon" aria-hidden="true">⌂</span><h3>أماكن التصوير</h3><p>استوديوهات، مساحات، ومواقع تصوير.</p><span class="category-arrow" aria-hidden="true">↗</span></a><a class="category-card category-people" href="/photographers/"><span class="category-number">02</span><span class="category-icon" aria-hidden="true">◎</span><h3>المصورون</h3><p>مواهب تلتقط المشهد من زاويتها.</p><span class="category-arrow" aria-hidden="true">↗</span></a><a class="category-card category-services" href="/services/"><span class="category-number">03</span><span class="category-icon" aria-hidden="true">✳</span><h3>خدمات التصوير</h3><p>تفاصيل تُكمل تجربة التصوير.</p><span class="category-arrow" aria-hidden="true">↗</span></a></div>
     </section>
@@ -168,7 +171,7 @@ function policyPage() {
       <div class="policy-content">
         <article class="policy-step"><span>01</span><div><h2>مراجعة قبل النشر</h2><p>تُراجع تفاصيل كل مكان أو خدمة قبل إضافتها إلى الدليل. لا ننشئ عروضًا أو أسعارًا أو عناوين من عندنا، ولا نعرض بيانات لم تُتحقق منها.</p></div></article>
         <article class="policy-step"><span>02</span><div><h2>الصور وحقوق أصحابها</h2><p>لا نعيد نشر صور الأعضاء أو مقدمي الخدمات على موقع عام قبل الحصول على إذن واضح باستخدامها. وجود الصورة في منشور عام لا يعني تلقائيًا السماح بإعادة استخدامها.</p></div></article>
-        <article class="policy-step"><span>03</span><div><h2>المصدر والرابط الأصلي</h2><p>يُرفق مصدر المعلومات ورابطه الأصلي مع الإدراج حين يتوفر، حتى يمكن الرجوع إلى سياق المعلومة وصاحبها.</p></div></article>
+        <article class="policy-step"><span>03</span><div><h2>المصادر وحقوق الصور</h2><p>نحتفظ داخليًا بمراجع المعلومات والصور وأذون استخدامها للمراجعة. لا نعرض روابط مجلدات الصور في صفحات المصورين والجلسات العامة، ونُظهر روابط التواصل أو مصادر معلومات المكان عند الحاجة.</p></div></article>
         <article class="policy-step"><span>04</span><div><h2>ماذا يظهر في الدليل؟</h2><p>صفحة الإدراج تعرض التفاصيل المعتمدة المتاحة فقط: الوصف والمنطقة والأسعار أو العروض ووسيلة التواصل والصور المصرح بها. الحقول غير المتوفرة لا تُستبدل بتخمين.</p></div></article>
         <article class="policy-step"><span>05</span><div><h2>الإعجابات والمشاركة والخصوصية</h2><p>تستخدم أزرار التفاعل رمزًا عشوائيًا مستعارًا يحفظه المتصفح ويرسله لقاعدة البيانات لربط التفاعل بالجلسة نفسها. لا تطلب هذه الميزة اسمًا أو بريدًا ولا تخزن عنوان IP في جداول التفاعل، لكن الرمز يتيح ربط تفاعلات المتصفح نفسه ببعضها حتى حذفه. تظل سجلات التفاعل وطوابعها الزمنية محفوظة حتى حذفها إداريًا؛ لا يوجد حذف تلقائي حاليًا. يحد الرمز من التكرار المعتاد لكنه لا يثبت هوية شخص ولا يمنع كل التفاعل الآلي؛ مسح التخزين أو الطلبات الآلية قد يغير العدادات. يمكن إلغاء الإعجاب. ويعني عدّاد المشاركة فتح نافذة المشاركة أو نسخ الرابط بنجاح فقط، ولا يثبت إرساله أو نشره خارج الموقع.</p></div></article>
         <div class="policy-note"><span aria-hidden="true">✳</span><p>تُضاف الجلسات والصور بعد مراجعة بياناتها ومصدرها، وتُحدَّد بدقة الخريطة عندما يتأكد عنوان المكان.</p></div>
@@ -198,8 +201,6 @@ function photographerDetailPage(listing, imageVariants = new Map()) {
   const serviceArea = typeof listing.serviceArea === "string" ? listing.serviceArea.trim() : "";
   const renderImage = (image, eager = false) => responsiveImage(image, imageVariants, { alt: image.alt || listing.title, loading: eager ? "eager" : "lazy", fetchPriority: eager ? "high" : "", sizes: eager ? "(max-width: 760px) 94vw, 55vw" : "(max-width: 640px) 47vw, 25vw" });
   const galleryMarkup = gallery.map((image) => `<figure class="photographer-gallery-item">${renderImage(image)}${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`).join("");
-  const sourceUrl = safeHref(listing.originalSource?.url || "");
-  const source = sourceUrl !== "#" ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(listing.originalSource?.label || "مصدر الصور")} <span aria-hidden="true">↗</span></a>` : "";
   const contactUrl = safeHref(listing.contact?.url || "");
   const contact = contactUrl !== "#" ? `<a class="button button-dark photographer-contact" href="${escapeHtml(contactUrl)}"${/^https?:/i.test(contactUrl) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(listing.contact.label || "تواصل مع المصور")} <span aria-hidden="true">↗</span></a>` : "";
   const socialLinks = (Array.isArray(listing.socialLinks) ? listing.socialLinks : [])
@@ -218,7 +219,7 @@ function photographerDetailPage(listing, imageVariants = new Map()) {
     const placeName = session.placeName || session.title;
     const count = Array.isArray(session.images) ? session.images.length : 0;
     const key = `${listing.slug}/${session.slug}`;
-    return `<article class="session-card" data-engagement-key="${escapeHtml(key)}"><a class="session-card-media" href="${href}" aria-label="عرض الصور في ${escapeHtml(placeName)}">${coverImage ? responsiveImage(coverImage, imageVariants, { alt: placeName, sizes: "(max-width: 760px) 94vw, 50vw" }) : ""}<span class="session-card-photo-count">${new Intl.NumberFormat("ar-EG").format(count)} صورة</span><span class="session-card-title">${escapeHtml(placeName)}</span><span class="session-card-arrow" aria-hidden="true">↗</span></a>${engagementControls(key)}</article>`;
+    return `<article class="session-card" data-engagement-key="${escapeHtml(key)}"><a class="session-card-media" href="${href}" aria-label="عرض الصور في ${escapeHtml(placeName)}">${coverImage ? responsiveImage(coverImage, imageVariants, { alt: placeName, sizes: "(max-width: 760px) 94vw, 50vw" }) : ""}<span class="session-card-photo-count">${new Intl.NumberFormat("ar-EG").format(count)} صورة</span><span class="session-card-place-label">المكان</span><span class="session-card-title">${escapeHtml(placeName)}</span><span class="session-card-arrow" aria-hidden="true">↗</span></a>${engagementControls(key)}</article>`;
   }).join("")}</div></section>` : "";
   return `<main id="main-content" class="page-shell photographer-page" data-page="detail">
     <a class="back-link" href="/photographers/">العودة إلى المصورين</a>
@@ -228,7 +229,6 @@ function photographerDetailPage(listing, imageVariants = new Map()) {
     </section>
     ${sessionsMarkup}
     ${galleryMarkup ? `<section class="photographer-gallery" aria-labelledby="photographer-gallery-title"><div class="photographer-gallery-heading"><div><span class="eyebrow">من خلف العدسة</span><h2 id="photographer-gallery-title">مختارات من أعمال ${title}</h2></div><p>لحظات من جلسات تصوير متنوعة في البحر الأحمر.</p></div><div class="photographer-gallery-grid">${galleryMarkup}</div></section>` : ""}
-    ${source ? `<footer class="photographer-source"><span>مصدر الصور</span>${source}</footer>` : ""}
   </main>`;
 }
 
@@ -251,8 +251,6 @@ function sessionPage(session, imageVariants = new Map()) {
   }).join("");
   const mapFrame = mapEmbedUrl !== "#" ? `<iframe title="خريطة Google لـ ${escapeHtml(locationName)}" src="${escapeHtml(mapEmbedUrl)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>` : `<div class="session-map-unavailable">خريطة الموقع غير متاحة حاليًا</div>`;
   const map = mapUrl !== "#" ? `<a class="session-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">افتح الموقع على خرائط Google <span aria-hidden="true">↗</span></a>` : "";
-  const sourceUrl = safeHref(session.sourceUrl || "");
-  const source = sourceUrl !== "#" ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">مصدر صور الجلسة <span aria-hidden="true">↗</span></a>` : "";
   return `<main id="main-content" class="page-shell session-page" data-page="session">
     <nav class="session-breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/photographers/">المصورون</a><span aria-hidden="true">/</span><a href="${photographerPath}">${photographerName}</a><span aria-hidden="true">/</span><span>${escapeHtml(session.title)}</span></nav>
     <section class="session-hero" aria-labelledby="session-title">
@@ -268,7 +266,6 @@ function sessionPage(session, imageVariants = new Map()) {
       <button class="button button-dark" type="submit">تأكيد على واتساب <span aria-hidden="true">↗</span></button>
       <p class="session-form-status" aria-live="polite"></p>
     </form></section>
-    <footer class="session-source"><span>المصور: <a href="${photographerPath}">${photographerName}</a></span>${source}</footer>
     <dialog class="photo-lightbox" aria-label="عرض صور الجلسة"><form method="dialog"><button class="lightbox-close" aria-label="إغلاق الصور">إغلاق <span aria-hidden="true">×</span></button></form><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">السابق <span aria-hidden="true">→</span></button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية"><span aria-hidden="true">←</span> التالي</button><p class="lightbox-caption"></p><span class="lightbox-counter" aria-live="polite"></span></dialog>
   </main>`;
 }
@@ -285,14 +282,19 @@ export function pageBody(page, listings = [], listing = null, imageVariants = ne
 }
 
 export function clientScriptData(listings, imageVariants = new Map()) {
-  const withVariants = (image) => image ? { ...image, responsive: imageVariants.get(image.src) || null } : image;
+  const withVariants = (image) => {
+    if (!image) return image;
+    const { source_id, source_name, sourceId, sourceName, ...publicImage } = image;
+    return { ...publicImage, responsive: imageVariants.get(image.src) || null };
+  };
   const searchListings = listings.map((item) => {
-    const { sessions, ...listing } = item;
+    const { sessions, originalSource, ...listing } = item;
     return { ...listing, images: Array.isArray(item.images) ? item.images.slice(0, 1).map(withVariants) : [] };
   });
   const searchSessions = sessionEntries(listings).map((session) => {
+    const { sourceUrl, ...publicSession } = session;
     const cover = (session.images || []).find((image) => image.src === session.cover) || session.images?.[0];
-    return { ...session, engagementKey: `${session.photographerSlug}/${session.slug}`, images: cover ? [withVariants(cover)] : [] };
+    return { ...publicSession, engagementKey: `${session.photographerSlug}/${session.slug}`, images: cover ? [withVariants(cover)] : [] };
   });
   const searchEntries = [...searchListings, ...searchSessions];
   return `<script type="application/json" id="listings-data">${JSON.stringify(searchEntries).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")}</script>`;

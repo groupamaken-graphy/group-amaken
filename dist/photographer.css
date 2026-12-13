@@ -249,6 +249,7 @@
 .session-card-photo-count{position:absolute;top:13px;inset-inline-start:13px;padding:5px 10px;background:rgba(248,245,238,.94);color:var(--green-deep);font-size:11px;font-weight:700}
 .session-card-title{position:absolute;inset-inline:18px;bottom:16px;color:#fff;font-size:clamp(17px,2vw,22px);font-weight:700;line-height:1.5}
 .session-card-title{bottom:59px}
+.session-card-place-label{position:absolute;top:55px;inset-inline-end:13px;z-index:1;padding:5px 9px;background:rgba(248,245,238,.94);color:var(--green-deep);font-size:10px;font-weight:800}
 .session-card-arrow{position:absolute;top:13px;inset-inline-end:13px;display:grid;width:34px;height:34px;place-items:center;background:rgba(32,61,49,.76);color:#fff;font-size:16px}
 .session-card-media:focus-visible{outline:3px solid #d9b978;outline-offset:-3px}
 .session-card .session-engagement-controls{inset-inline-start:13px;bottom:12px}
