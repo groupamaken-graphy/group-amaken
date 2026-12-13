@@ -1,6 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 import { routes, pageBody, renderHeader, renderFooter, clientScriptData } from "./site.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,6 +27,70 @@ function validateSiteUrl(value) {
   } catch {
     throw new Error("SITE_URL must be an absolute http(s) origin, for example https://example.org");
   }
+}
+
+// Card and gallery previews use bounded responsive variants; the source image
+// remains available at full resolution in the lightbox.
+const responsiveWidths = [360, 720, 1200];
+
+async function generateResponsiveVariants(listings) {
+  const sources = new Set();
+  for (const listing of listings) {
+    for (const image of listing.images || []) if (image.src?.startsWith("/images/")) sources.add(image.src);
+    for (const session of listing.sessions || []) {
+      for (const image of session.images || []) if (image.src?.startsWith("/images/")) sources.add(image.src);
+    }
+  }
+
+  const variantsBySource = new Map();
+  const optimizedDirectory = path.join(output, "images", "_optimized");
+  await mkdir(optimizedDirectory, { recursive: true });
+  let generatedFiles = 0;
+  let originalBytes = 0;
+  let derivativeBytes = 0;
+  const sourceList = [...sources];
+  let cursor = 0;
+
+  async function processSource(src) {
+    const publicDirectory = path.join(root, "public");
+    const sourcePath = path.resolve(publicDirectory, `.${src}`);
+    const relativePath = path.relative(publicDirectory, sourcePath);
+    if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) throw new Error(`Unsafe image path: ${src}`);
+    const sourceBuffer = await readFile(sourcePath);
+    const metadata = await sharp(sourceBuffer).metadata();
+    if (!metadata.width || !metadata.height) throw new Error(`Unable to read image dimensions: ${src}`);
+
+    const widths = [...new Set([...responsiveWidths.filter((width) => width < metadata.width), metadata.width <= 1200 ? metadata.width : 1200])];
+    const fingerprint = createHash("sha256").update(src).update("\0").update(sourceBuffer).digest("hex").slice(0, 16);
+    const variants = { avif: [], webp: [] };
+
+    for (const width of widths) {
+      const stem = `${fingerprint}-${width}`;
+      const avifPath = path.join(optimizedDirectory, `${stem}.avif`);
+      const webpPath = path.join(optimizedDirectory, `${stem}.webp`);
+      const [avifInfo, webpInfo] = await Promise.all([
+        sharp(sourceBuffer).rotate().resize({ width, withoutEnlargement: true }).avif({ quality: 50, effort: 4 }).toFile(avifPath),
+        sharp(sourceBuffer).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 76, effort: 4 }).toFile(webpPath)
+      ]);
+      variants.avif.push({ src: `/images/_optimized/${stem}.avif`, width: avifInfo.width });
+      variants.webp.push({ src: `/images/_optimized/${stem}.webp`, width: webpInfo.width });
+      derivativeBytes += avifInfo.size + webpInfo.size;
+      generatedFiles += 2;
+    }
+
+    originalBytes += sourceBuffer.byteLength;
+    variantsBySource.set(src, variants);
+  }
+
+  await Promise.all(Array.from({ length: Math.min(4, sourceList.length) }, async () => {
+    while (cursor < sourceList.length) {
+      const src = sourceList[cursor++];
+      await processSource(src);
+    }
+  }));
+
+  console.log(`Generated ${generatedFiles} responsive image variants for ${sourceList.length} source images; sources ${(originalBytes / 1048576).toFixed(1)} MiB, variants ${(derivativeBytes / 1048576).toFixed(1)} MiB.`);
+  return variantsBySource;
 }
 
 function safeImages(images) {
@@ -107,10 +173,10 @@ function metadata(page, listing, siteUrl) {
   <meta name="twitter:description" content="${esc(description)}">${canonical}${socialImage}`;
 }
 
-function documentHtml(page, listings, siteUrl, listing = null) {
+function documentHtml(page, listings, siteUrl, listing = null, imageVariants = new Map()) {
   const active = page.navActive || page.path;
-  const body = pageBody(page, listings, listing);
-  const json = clientScriptData(listings);
+  const body = pageBody(page, listings, listing, imageVariants);
+  const json = clientScriptData(listings, imageVariants);
   const imagePreload = page.key === "home" ? '  <link rel="preload" as="image" href="/images/hero-amaken-web.jpg" fetchpriority="high">\n' : "";
   const html = `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -151,8 +217,14 @@ await mkdir(output, { recursive: true });
 const rawListings = JSON.parse(await readFile(path.join(root, "content/listings.json"), "utf8"));
 const listings = safeListings(rawListings);
 const siteUrl = validateSiteUrl(process.env.SITE_URL || "https://group-amaken.pages.dev");
+const registeredSessionKeys = JSON.parse(await readFile(path.join(root, "functions/session-keys.json"), "utf8"));
+const contentSessionKeys = listings.flatMap((photographer) => (photographer.sessions || []).map((session) => `${photographer.slug}/${session.slug}`)).sort();
+if (JSON.stringify([...registeredSessionKeys].sort()) !== JSON.stringify(contentSessionKeys)) {
+  throw new Error("functions/session-keys.json must match every approved session in content/listings.json before building.");
+}
 await cp(path.join(root, "public"), output, { recursive: true });
 await rm(path.join(output, "images/hero-amaken.jpg"), { force: true });
+const imageVariants = await generateResponsiveVariants(listings);
 await mkdir(path.join(output, "data"), { recursive: true });
 await writeFile(path.join(output, "data/listings.json"), `${JSON.stringify(listings, null, 2)}\n`);
 
@@ -160,7 +232,7 @@ for (const sourcePage of routes) {
   const page = { ...sourcePage, description: descriptions[sourcePage.key] };
   const directory = sourcePage.path === "/" ? output : path.join(output, sourcePage.path.slice(1));
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl), "utf8");
+  await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl, null, imageVariants), "utf8");
 }
 
 for (const listing of listings) {
@@ -173,7 +245,7 @@ for (const listing of listings) {
   };
   const directory = path.join(output, "listing", listing.slug);
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl, listing), "utf8");
+  await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl, listing, imageVariants), "utf8");
   sitemapPaths.push(page.path);
 }
 
@@ -189,7 +261,7 @@ for (const photographer of listings.filter((item) => item.kind === "photographer
     const sessionListing = { ...session, kind: "session", photographerName: photographer.title, photographerSlug: photographer.slug };
     const directory = path.join(output, "photographers", photographer.slug, "sessions", session.slug);
     await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl, sessionListing), "utf8");
+    await writeFile(path.join(directory, "index.html"), documentHtml(page, listings, siteUrl, sessionListing, imageVariants), "utf8");
     sitemapPaths.push(page.path);
   }
 }

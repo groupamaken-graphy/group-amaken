@@ -1,0 +1,3 @@
+node_modules/
+# Generated at build time; Cloudflare deploys these from dist but they are not committed.
+dist/images/_optimized/

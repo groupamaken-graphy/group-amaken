@@ -243,11 +243,15 @@
 .session-card-media{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:var(--green-deep);color:#fff}
 .session-card-media::after{position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,rgba(20,35,27,.82));content:"";pointer-events:none}
 .session-card-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.session-card-media>picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+.session-card-media>picture img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .session-card:hover .session-card-media img{transform:scale(1.035)}
 .session-card-photo-count{position:absolute;top:13px;inset-inline-start:13px;padding:5px 10px;background:rgba(248,245,238,.94);color:var(--green-deep);font-size:11px;font-weight:700}
 .session-card-title{position:absolute;inset-inline:18px;bottom:16px;color:#fff;font-size:clamp(17px,2vw,22px);font-weight:700;line-height:1.5}
+.session-card-title{bottom:59px}
 .session-card-arrow{position:absolute;top:13px;inset-inline-end:13px;display:grid;width:34px;height:34px;place-items:center;background:rgba(32,61,49,.76);color:#fff;font-size:16px}
 .session-card-media:focus-visible{outline:3px solid #d9b978;outline-offset:-3px}
+.session-card .session-engagement-controls{inset-inline-start:13px;bottom:12px}
 
 .session-page{padding-top:30px;padding-bottom:88px}
 .session-breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:18px;color:var(--muted);font-size:11px}
@@ -256,6 +260,11 @@
 .session-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;overflow:hidden;border:1px solid var(--line);background:#fff}
 .session-hero-image{min-height:470px;margin:0;background:var(--cream)}
 .session-hero-image img{display:block;width:100%;height:100%;min-height:470px;object-fit:cover}
+.session-hero-lightbox{position:relative;display:block;width:100%;height:100%;min-height:470px;padding:0;overflow:hidden;border:0;background:var(--cream);cursor:zoom-in}
+.session-hero-lightbox picture{display:block;width:100%;height:100%;min-height:470px}
+.session-hero-lightbox img{display:block;width:100%;height:100%;min-height:470px;object-fit:cover;transition:transform .3s}
+.session-hero-lightbox:hover img{transform:scale(1.02)}
+.session-hero-lightbox>span{position:absolute;inset-inline-start:14px;bottom:14px;padding:6px 11px;background:rgba(24,42,32,.78);color:#fff;font-size:11px}
 .session-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(27px,4vw,56px)}
 .session-hero-copy h1{margin:8px 0 12px;color:var(--green-deep);font-size:clamp(34px,4.4vw,52px);line-height:1.25;letter-spacing:-1.1px}
 .session-hero-copy>p{max-width:42ch;margin:0;color:var(--muted);font-size:14px;line-height:1.9}
@@ -264,6 +273,9 @@
 .session-hero-facts span{color:var(--muted);font-size:10px}
 .session-hero-facts strong,.session-hero-facts a{color:var(--green);font-size:12px;font-weight:700;line-height:1.6}
 .session-hero-booking{width:auto;margin-top:22px}
+.session-hero-copy>.session-engagement-controls{position:static;inset:auto;margin-top:20px}
+.session-hero-copy>.session-engagement-controls .session-engagement-button{border-color:var(--line);background:var(--paper);color:var(--green-deep);backdrop-filter:none}
+.session-hero-copy>.session-engagement-controls .session-engagement-button:hover,.session-hero-copy>.session-engagement-controls .session-engagement-button:focus-visible{background:var(--cream);outline-color:var(--green)}
 .session-location{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);align-items:start;gap:24px;margin-top:24px;padding:21px 25px;border:1px solid var(--line);background:#fff}
 .session-location-copy{min-width:0}
 .session-location h2{margin:4px 0 2px;color:var(--green-deep);font-size:21px}
@@ -278,6 +290,8 @@
 .session-gallery-grid{columns:4 220px;column-gap:14px}
 .session-gallery-item{position:relative;display:block;width:100%;break-inside:avoid;margin:0 0 14px;padding:0;overflow:hidden;border:0;background:var(--cream);text-align:inherit;cursor:zoom-in}
 .session-gallery-item img{display:block;width:100%;height:auto;transition:transform .35s}
+.session-gallery-item picture{display:block;width:100%;height:auto}
+.session-gallery-item picture img{display:block;width:100%;height:auto}
 .session-gallery-item:hover img,.session-gallery-item:focus-visible img{transform:scale(1.035)}
 .session-gallery-item>span{position:absolute;inset-inline-start:10px;bottom:10px;padding:5px 9px;background:rgba(32,61,49,.78);color:#fff;font-size:10px;opacity:0;transition:opacity .2s}
 .session-gallery-item:hover>span,.session-gallery-item:focus-visible>span{opacity:1}
@@ -294,17 +308,23 @@
 .session-form-status:not(:empty){margin-top:2px}
 .session-source{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 .session-source a{color:var(--green);font-weight:700}
-.photo-lightbox{position:fixed;max-width:min(94vw,1300px);max-height:94vh;padding:18px;border:1px solid rgba(255,255,255,.2);background:#17251e;color:#fff}
+.photo-lightbox{position:fixed;width:min(96vw,1400px);max-width:96vw;max-height:94vh;padding:clamp(12px,2vw,24px);border:1px solid rgba(255,255,255,.2);background:#17251e;color:#fff}
 .photo-lightbox::backdrop{background:rgba(9,17,13,.88)}
 .photo-lightbox form{position:absolute;inset-block-start:10px;inset-inline-end:10px;z-index:1}
 .lightbox-close{display:flex;align-items:center;gap:7px;min-height:38px;padding:5px 10px;border:1px solid rgba(255,255,255,.5);background:rgba(12,22,16,.76);color:#fff;font-size:12px}
 .lightbox-close span{font-size:20px;line-height:1}
 .lightbox-image{display:block;max-width:calc(94vw - 38px);max-height:calc(90vh - 70px);object-fit:contain}
 .lightbox-caption{margin:8px 0 0;color:rgba(255,255,255,.8);font-size:11px;text-align:center}
+.lightbox-image{margin-inline:auto;touch-action:pan-y;user-select:none}
+.lightbox-nav{position:absolute;z-index:2;top:50%;display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.5);background:rgba(12,22,16,.78);color:#fff;font-size:12px;font-weight:700}
+.lightbox-prev{inset-inline-start:14px}
+.lightbox-next{inset-inline-end:14px}
+.lightbox-nav:disabled{opacity:.55}
+.lightbox-counter{display:block;margin-top:3px;color:rgba(255,255,255,.65);font-size:10px;text-align:center}
 
 @media(max-width:900px){
   .session-hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
-  .session-hero-image,.session-hero-image img{min-height:400px}
+  .session-hero-image,.session-hero-image img,.session-hero-lightbox,.session-hero-lightbox picture,.session-hero-lightbox img{min-height:400px}
   .session-hero-copy{padding:27px}
   .session-hero-facts{gap:8px}
   .session-gallery-grid{columns:3 190px}
@@ -313,7 +333,7 @@
   .photographer-sessions{margin-top:52px}
   .session-hero{grid-template-columns:1fr}
   .session-hero-image{grid-row:1;min-height:0;aspect-ratio:16/10}
-  .session-hero-image img{min-height:0;height:100%}
+  .session-hero-image img,.session-hero-lightbox,.session-hero-lightbox picture,.session-hero-lightbox img{min-height:0;height:100%}
   .session-hero-copy{grid-row:2;padding:24px 21px 28px}
   .session-hero-copy h1{font-size:39px}
   .session-location{grid-template-columns:1fr;padding:18px}
@@ -323,6 +343,9 @@
   .session-gallery{margin-top:52px}
   .session-gallery-grid{columns:2;column-gap:10px}
   .session-gallery-item{margin-bottom:10px}
+  .lightbox-nav{top:auto;bottom:18px;transform:none}
+  .lightbox-prev{inset-inline-start:12px}
+  .lightbox-next{inset-inline-end:12px}
   .session-booking{grid-template-columns:1fr;gap:20px;margin-top:48px;padding:22px 17px}
   .session-booking-form{padding:18px}
 }
@@ -334,4 +357,6 @@
   .session-gallery-grid{columns:2}
   .session-source{align-items:flex-start;flex-direction:column}
   .lightbox-image{max-height:calc(84vh - 50px)}
+  .lightbox-nav{bottom:13px;min-height:40px;padding:6px 9px}
+  .lightbox-counter{margin-top:6px}
 }
